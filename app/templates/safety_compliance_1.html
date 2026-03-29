@@ -1,0 +1,351 @@
+{% extends "base.html" %}
+
+{% block title %}Safety & Compliance{% endblock %}
+
+{% block page_heading %}Safety & Compliance{% endblock %}
+
+{% block content %}
+
+<!-- Section 3A: Compliance Score Overview -->
+<section class="grid grid-cols-12 gap-6 mb-8">
+<div class="col-span-12 lg:col-span-4 bg-surface-container-lowest p-8 rounded-xl shadow-sm">
+<h3 class="text-sm font-bold text-slate-500 uppercase tracking-widest mb-8">Global Compliance Score</h3>
+<div class="relative flex flex-col items-center justify-center">
+<svg class="w-56 h-56">
+<circle cx="112" cy="112" fill="transparent" r="100" stroke="#eff4ff" stroke-width="16"></circle>
+<circle class="compliance-ring" cx="112" cy="112" fill="transparent" r="100" stroke="#10B981" stroke-dasharray="628" stroke-dashoffset="36.4" stroke-linecap="round" stroke-width="16"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-5xl font-extrabold font-headline text-on-surface">94.2<span class="text-2xl opacity-50">%</span></span>
+<span class="text-xs font-bold text-success uppercase mt-2 bg-success/10 px-3 py-1 rounded-full">Optimal Level</span>
+</div>
+</div>
+<div class="mt-8 grid grid-cols-3 gap-4">
+<div class="text-center">
+<div class="w-12 h-12 mx-auto relative mb-2">
+<svg class="w-full h-full">
+<circle cx="24" cy="24" fill="transparent" r="20" stroke="#eff4ff" stroke-width="4"></circle>
+<circle class="compliance-ring" cx="24" cy="24" fill="transparent" r="20" stroke="#10B981" stroke-dasharray="125.6" stroke-dashoffset="5" stroke-linecap="round" stroke-width="4"></circle>
+</svg>
+<span class="absolute inset-0 flex items-center justify-center text-[10px] font-mono">96%</span>
+</div>
+<p class="text-[10px] font-bold text-slate-400 uppercase">Hygiene</p>
+</div>
+<div class="text-center">
+<div class="w-12 h-12 mx-auto relative mb-2">
+<svg class="w-full h-full">
+<circle cx="24" cy="24" fill="transparent" r="20" stroke="#eff4ff" stroke-width="4"></circle>
+<circle class="compliance-ring" cx="24" cy="24" fill="transparent" r="20" stroke="#F59E0B" stroke-dasharray="125.6" stroke-dashoffset="11" stroke-linecap="round" stroke-width="4"></circle>
+</svg>
+<span class="absolute inset-0 flex items-center justify-center text-[10px] font-mono">91%</span>
+</div>
+<p class="text-[10px] font-bold text-slate-400 uppercase">PPE</p>
+</div>
+<div class="text-center">
+<div class="w-12 h-12 mx-auto relative mb-2">
+<svg class="w-full h-full">
+<circle cx="24" cy="24" fill="transparent" r="20" stroke="#eff4ff" stroke-width="4"></circle>
+<circle class="compliance-ring" cx="24" cy="24" fill="transparent" r="20" stroke="#10B981" stroke-dasharray="125.6" stroke-dashoffset="6" stroke-linecap="round" stroke-width="4"></circle>
+</svg>
+<span class="absolute inset-0 flex items-center justify-center text-[10px] font-mono">95%</span>
+</div>
+<p class="text-[10px] font-bold text-slate-400 uppercase">Safety</p>
+</div>
+</div>
+</div>
+<div class="col-span-12 lg:col-span-8 bg-surface-container-lowest p-8 rounded-xl shadow-sm">
+<div class="flex justify-between items-end mb-8">
+<div>
+<h3 class="text-sm font-bold text-slate-500 uppercase tracking-widest mb-1">Compliance Trend</h3>
+<p class="text-2xl font-bold">Monthly Performance</p>
+</div>
+<div class="flex gap-2">
+<span class="flex items-center gap-1.5 text-xs font-bold text-success">
+<span class="w-2 h-2 rounded-full bg-success"></span> Actual
+                        </span>
+<span class="flex items-center gap-1.5 text-xs font-bold text-slate-300 ml-4">
+<span class="w-2 h-2 rounded-full bg-slate-300"></span> Benchmark
+                        </span>
+</div>
+</div>
+<!-- Mock Chart Visualization -->
+<div class="h-64 flex items-end justify-between gap-1 group">
+<div class="w-full bg-slate-50 rounded-t-lg h-3/4 relative overflow-hidden">
+<div class="absolute bottom-0 left-0 w-full bg-teal-500/10 h-full border-t-2 border-teal-500"></div>
+</div>
+<div class="w-full bg-slate-50 rounded-t-lg h-[80%] relative overflow-hidden">
+<div class="absolute bottom-0 left-0 w-full bg-teal-500/10 h-full border-t-2 border-teal-500"></div>
+</div>
+<div class="w-full bg-slate-50 rounded-t-lg h-[85%] relative overflow-hidden">
+<div class="absolute bottom-0 left-0 w-full bg-teal-500/10 h-full border-t-2 border-teal-500"></div>
+</div>
+<div class="w-full bg-slate-50 rounded-t-lg h-[70%] relative overflow-hidden">
+<div class="absolute bottom-0 left-0 w-full bg-teal-500/10 h-full border-t-2 border-teal-500"></div>
+</div>
+<div class="w-full bg-slate-50 rounded-t-lg h-[92%] relative overflow-hidden">
+<div class="absolute bottom-0 left-0 w-full bg-teal-500/10 h-full border-t-2 border-teal-500"></div>
+</div>
+<div class="w-full bg-slate-50 rounded-t-lg h-[88%] relative overflow-hidden">
+<div class="absolute bottom-0 left-0 w-full bg-teal-500/10 h-full border-t-2 border-teal-500"></div>
+</div>
+<div class="w-full bg-slate-50 rounded-t-lg h-[94%] relative overflow-hidden">
+<div class="absolute bottom-0 left-0 w-full bg-teal-500/10 h-full border-t-2 border-teal-500"></div>
+</div>
+</div>
+<div class="flex justify-between mt-4 px-2 text-[10px] font-bold text-slate-400 font-mono">
+<span>WEEK 1</span>
+<span>WEEK 2</span>
+<span>WEEK 3</span>
+<span>WEEK 4</span>
+</div>
+</div>
+</section>
+<!-- Section 3B: Hygiene Monitoring -->
+<div class="grid grid-cols-12 gap-6 mb-8">
+<div class="col-span-12 lg:col-span-8 bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<div class="p-6 border-b border-slate-50 flex justify-between items-center">
+<h3 class="font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-teal-600">cleaning_services</span>
+                        Hygiene Violations Log
+                    </h3>
+<button class="text-xs font-bold text-primary hover:underline">View All Records</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface text-[10px] font-bold uppercase tracking-widest text-slate-500">
+<tr>
+<th class="px-6 py-4">Time</th>
+<th class="px-6 py-4">Zone</th>
+<th class="px-6 py-4">Violation Type</th>
+<th class="px-6 py-4">Severity</th>
+<th class="px-6 py-4">Camera</th>
+<th class="px-6 py-4">Status</th>
+</tr>
+</thead>
+<tbody class="text-sm divide-y divide-slate-50">
+<tr>
+<td class="px-6 py-4 font-mono">10:32 AM</td>
+<td class="px-6 py-4 font-medium">Kitchen A</td>
+<td class="px-6 py-4">No gloves</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded bg-danger/10 text-danger text-[10px] font-bold uppercase">High</span>
+</td>
+<td class="px-6 py-4 text-slate-500 font-mono">CAM-04</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded bg-slate-100 text-slate-500 text-[10px] font-bold uppercase">Unresolved</span>
+</td>
+</tr>
+<tr>
+<td class="px-6 py-4 font-mono">09:15 AM</td>
+<td class="px-6 py-4 font-medium">Cold Prep</td>
+<td class="px-6 py-4">Face mask down</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded bg-warning/10 text-warning text-[10px] font-bold uppercase">Medium</span>
+</td>
+<td class="px-6 py-4 text-slate-500 font-mono">CAM-12</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded bg-success/10 text-success text-[10px] font-bold uppercase">Resolved</span>
+</td>
+</tr>
+<tr>
+<td class="px-6 py-4 font-mono">08:44 AM</td>
+<td class="px-6 py-4 font-medium">Storage</td>
+<td class="px-6 py-4">Uncovered food</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded bg-danger/10 text-danger text-[10px] font-bold uppercase">High</span>
+</td>
+<td class="px-6 py-4 text-slate-500 font-mono">CAM-08</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded bg-slate-100 text-slate-500 text-[10px] font-bold uppercase">Under Review</span>
+</td>
+</tr>
+<tr>
+<td class="px-6 py-4 font-mono">07:20 AM</td>
+<td class="px-6 py-4 font-medium">Bakery</td>
+<td class="px-6 py-4">Cross contamination</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded bg-danger/10 text-danger text-[10px] font-bold uppercase">High</span>
+</td>
+<td class="px-6 py-4 text-slate-500 font-mono">CAM-02</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded bg-success/10 text-success text-[10px] font-bold uppercase">Resolved</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="col-span-12 lg:col-span-4 flex flex-col gap-6">
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm flex-1">
+<h3 class="text-xs font-bold text-slate-500 uppercase mb-6 tracking-widest">Violations by Type</h3>
+<div class="relative h-40 flex items-center justify-center">
+<svg class="w-32 h-32">
+<circle cx="64" cy="64" fill="transparent" r="50" stroke="#eff4ff" stroke-width="20"></circle>
+<circle class="compliance-ring" cx="64" cy="64" fill="transparent" r="50" stroke="#EF4444" stroke-dasharray="314" stroke-dashoffset="100" stroke-width="20"></circle>
+<circle class="compliance-ring" cx="64" cy="64" fill="transparent" r="50" stroke="#F59E0B" stroke-dasharray="314" stroke-dashoffset="240" stroke-width="20"></circle>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center font-bold text-lg">124</div>
+</div>
+<div class="mt-6 space-y-3">
+<div class="flex justify-between items-center text-xs">
+<span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-danger"></span> PPE Missing</span>
+<span class="font-mono font-bold">42%</span>
+</div>
+<div class="flex justify-between items-center text-xs">
+<span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-warning"></span> Cross-Contam</span>
+<span class="font-mono font-bold">35%</span>
+</div>
+<div class="flex justify-between items-center text-xs">
+<span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-slate-200"></span> Other</span>
+<span class="font-mono font-bold">23%</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm flex-1">
+<h3 class="text-xs font-bold text-slate-500 uppercase mb-6 tracking-widest">Violations by Zone</h3>
+<div class="space-y-4">
+<div>
+<div class="flex justify-between text-[10px] font-bold uppercase mb-1.5">
+<span>Kitchen A</span>
+<span>24</span>
+</div>
+<div class="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-teal-600 rounded-full" style="width: 80%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-[10px] font-bold uppercase mb-1.5">
+<span>Dining Area</span>
+<span>12</span>
+</div>
+<div class="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-teal-600 rounded-full" style="width: 40%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-[10px] font-bold uppercase mb-1.5">
+<span>Main Storage</span>
+<span>8</span>
+</div>
+<div class="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-teal-600 rounded-full" style="width: 25%"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 3C & 3D: PPE & Safety Incidents -->
+<div class="grid grid-cols-12 gap-6">
+<!-- PPE Compliance -->
+<div class="col-span-12 lg:col-span-7 bg-surface-container-lowest p-8 rounded-xl shadow-sm">
+<div class="flex justify-between items-start mb-8">
+<div>
+<h3 class="font-bold text-lg mb-1">PPE Compliance by Role</h3>
+<p class="text-xs text-slate-500">Live monitoring of staff protective equipment usage</p>
+</div>
+<div class="flex gap-2">
+<div class="bg-surface p-2 rounded-lg flex flex-col items-center">
+<span class="material-symbols-outlined text-teal-600" style="font-variation-settings: 'FILL' 1;">front_hand</span>
+<span class="text-[8px] font-bold mt-1">GLOVES</span>
+</div>
+<div class="bg-surface p-2 rounded-lg flex flex-col items-center">
+<span class="material-symbols-outlined text-teal-600" style="font-variation-settings: 'FILL' 1;">person_apron</span>
+<span class="text-[8px] font-bold mt-1">APRON</span>
+</div>
+<div class="bg-surface p-2 rounded-lg flex flex-col items-center">
+<span class="material-symbols-outlined text-teal-600" style="font-variation-settings: 'FILL' 1;">medical_mask</span>
+<span class="text-[8px] font-bold mt-1">MASK</span>
+</div>
+</div>
+</div>
+<div class="space-y-6">
+<div class="flex items-center gap-4">
+<span class="w-24 text-sm font-bold text-slate-600">Chef</span>
+<div class="flex-1 h-3 bg-slate-50 rounded-full overflow-hidden">
+<div class="h-full bg-success" style="width: 93%"></div>
+</div>
+<span class="w-12 text-sm font-mono font-bold text-success">93%</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="w-24 text-sm font-bold text-slate-600">Line Cook</span>
+<div class="flex-1 h-3 bg-slate-50 rounded-full overflow-hidden">
+<div class="h-full bg-success" style="width: 88%"></div>
+</div>
+<span class="w-12 text-sm font-mono font-bold text-success">88%</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="w-24 text-sm font-bold text-slate-600">Dishwasher</span>
+<div class="flex-1 h-3 bg-slate-50 rounded-full overflow-hidden">
+<div class="h-full bg-warning" style="width: 76%"></div>
+</div>
+<span class="w-12 text-sm font-mono font-bold text-warning">76%</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="w-24 text-sm font-bold text-slate-600">Waitstaff</span>
+<div class="flex-1 h-3 bg-slate-50 rounded-full overflow-hidden">
+<div class="h-full bg-success" style="width: 95%"></div>
+</div>
+<span class="w-12 text-sm font-mono font-bold text-success">95%</span>
+</div>
+</div>
+<div class="mt-10 p-4 rounded-xl bg-surface-container-low flex gap-6 items-center">
+<div class="p-3 bg-white rounded-lg shadow-sm">
+<span class="material-symbols-outlined text-3xl text-warning">report_problem</span>
+</div>
+<div>
+<p class="text-sm font-bold">Insight: Shift Change Vulnerability</p>
+<p class="text-xs text-slate-500">PPE compliance drops by 14% on average during shift overlaps (2 PM - 3 PM).</p>
+</div>
+<button class="ml-auto px-4 py-2 bg-primary text-white text-xs font-bold rounded-lg">View Details</button>
+</div>
+</div>
+<!-- Safety Incidents Timeline -->
+<div class="col-span-12 lg:col-span-5 bg-surface-container-lowest p-8 rounded-xl shadow-sm">
+<h3 class="font-bold text-lg mb-8">Safety Incidents Today</h3>
+<div class="relative space-y-8 before:absolute before:inset-0 before:ml-4 before:-translate-x-px before:h-full before:w-0.5 before:bg-slate-100">
+<div class="relative flex items-center gap-6">
+<div class="absolute left-0 w-8 h-8 rounded-full bg-danger/20 flex items-center justify-center ring-4 ring-white">
+<span class="w-2.5 h-2.5 bg-danger rounded-full"></span>
+</div>
+<div class="ml-10">
+<p class="text-[10px] font-mono font-bold text-danger uppercase mb-1">11:45 AM — Critical</p>
+<h4 class="text-sm font-bold">Wet floor - Kitchen Entrance</h4>
+<p class="text-xs text-slate-500 mt-1">Hazard detected near High-Traffic zone. Auto-alert sent to Janitorial team.</p>
+</div>
+</div>
+<div class="relative flex items-center gap-6">
+<div class="absolute left-0 w-8 h-8 rounded-full bg-warning/20 flex items-center justify-center ring-4 ring-white">
+<span class="w-2.5 h-2.5 bg-warning rounded-full"></span>
+</div>
+<div class="ml-10">
+<p class="text-[10px] font-mono font-bold text-warning uppercase mb-1">10:20 AM — Warning</p>
+<h4 class="text-sm font-bold">Blocked Emergency Exit</h4>
+<p class="text-xs text-slate-500 mt-1">Delivery boxes obstructing Rear Exit B. Compliance score reduced by 1.2%.</p>
+</div>
+</div>
+<div class="relative flex items-center gap-6">
+<div class="absolute left-0 w-8 h-8 rounded-full bg-success/20 flex items-center justify-center ring-4 ring-white">
+<span class="w-2.5 h-2.5 bg-success rounded-full"></span>
+</div>
+<div class="ml-10">
+<p class="text-[10px] font-mono font-bold text-success uppercase mb-1">08:50 AM — Info</p>
+<h4 class="text-sm font-bold">Sanitization Cycle Complete</h4>
+<p class="text-xs text-slate-500 mt-1">Main dining floor UV cycle finished. Surfaces verified clean.</p>
+</div>
+</div>
+<div class="relative flex items-center gap-6 opacity-60">
+<div class="absolute left-0 w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center ring-4 ring-white">
+<span class="w-2.5 h-2.5 bg-slate-300 rounded-full"></span>
+</div>
+<div class="ml-10">
+<p class="text-[10px] font-mono font-bold text-slate-400 uppercase mb-1">07:00 AM — Info</p>
+<h4 class="text-sm font-bold">Shift Start Inspection</h4>
+<p class="text-xs text-slate-500 mt-1">All monitoring systems active. 14 cameras operational.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+{% endblock %}

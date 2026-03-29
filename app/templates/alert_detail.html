@@ -1,0 +1,370 @@
+{% extends "base.html" %}
+
+{% block title %}Alert #AI-9943 — No Mask Detected{% endblock %}
+
+{% block page_heading %}Alert Detail{% endblock %}
+
+{% block header_tabs %}
+<a class="text-slate-500 hover:text-teal-600 font-['Plus_Jakarta_Sans'] text-sm" href="/alerts">← Back to Alerts</a>
+<a class="text-teal-700 dark:text-teal-400 font-bold border-b-2 border-teal-600 pb-1 font-['Plus_Jakarta_Sans'] text-sm" href="#">Detail View</a>
+{% endblock %}
+
+{% block content %}
+
+<!-- Alert Status Banner -->
+<div class="bg-error-container/40 border border-error/20 rounded-xl p-5 mb-8 flex items-center justify-between">
+    <div class="flex items-center gap-4">
+        <div class="w-12 h-12 rounded-full bg-error/10 flex items-center justify-center">
+            <span class="material-symbols-outlined text-error text-2xl" style="font-variation-settings: 'FILL' 1;">masks</span>
+        </div>
+        <div>
+            <div class="flex items-center gap-3 mb-1">
+                <h3 class="font-headline text-xl font-bold text-on-surface">No Mask Detected</h3>
+                <span class="px-2.5 py-0.5 rounded-full bg-error text-white text-[10px] font-bold uppercase tracking-tighter">Critical</span>
+                <span class="flex items-center gap-1.5 text-error text-[10px] font-bold uppercase">
+                    <span class="w-2 h-2 rounded-full bg-error animate-pulse"></span> Active
+                </span>
+            </div>
+            <p class="text-sm text-slate-500">Alert ID: <span class="font-mono font-bold text-on-surface">#AI-9943</span> · Triggered <span class="font-bold text-on-surface">4 min ago</span></p>
+        </div>
+    </div>
+    <div class="flex items-center gap-3">
+        <button class="bg-white border border-slate-200 text-slate-600 text-xs font-bold px-4 py-2.5 rounded-lg flex items-center gap-2 hover:bg-slate-50 transition-all shadow-sm">
+            <span class="material-symbols-outlined text-sm">snooze</span>
+            Snooze
+        </button>
+        <button class="bg-primary text-white text-xs font-bold px-5 py-2.5 rounded-lg flex items-center gap-2 hover:opacity-90 transition-all shadow-sm">
+            <span class="material-symbols-outlined text-sm">check_circle</span>
+            Mark Resolved
+        </button>
+    </div>
+</div>
+
+<!-- Main Grid: 8/4 split -->
+<div class="grid grid-cols-12 gap-6 mb-8">
+
+    <!-- Left Column: Visual Evidence + Details -->
+    <div class="col-span-12 lg:col-span-8 space-y-6">
+
+        <!-- Camera Feed / Visual Evidence -->
+        <div class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/10 overflow-hidden">
+            <div class="px-6 py-4 border-b border-outline-variant/10 flex justify-between items-center">
+                <div class="flex items-center gap-3">
+                    <h4 class="font-headline font-bold text-on-surface">Visual Evidence</h4>
+                    <span class="flex items-center gap-1.5 bg-error/10 text-error text-[10px] font-bold px-2 py-0.5 rounded-full">
+                        <span class="w-1.5 h-1.5 rounded-full bg-error animate-pulse"></span> Live Feed
+                    </span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button class="p-2 hover:bg-surface-container rounded-lg text-slate-400 transition-colors">
+                        <span class="material-symbols-outlined text-lg">download</span>
+                    </button>
+                    <button class="p-2 hover:bg-surface-container rounded-lg text-slate-400 transition-colors">
+                        <span class="material-symbols-outlined text-lg">fullscreen</span>
+                    </button>
+                </div>
+            </div>
+            <!-- Camera Snapshot -->
+            <div class="relative aspect-video bg-slate-900 flex items-center justify-center">
+                <img alt="No Mask Detected - Counter Station 2" class="w-full h-full object-cover object-top opacity-90" src="/static/screenshots/dd/without_mask.jpg"/>
+                <!-- Overlay: detection bounding box simulation -->
+                <div class="absolute top-[5%] left-[20%] w-[60%] h-[85%] border-2 border-error rounded-lg animate-pulse opacity-60"></div>
+                <div class="absolute top-[3%] left-[20%] bg-error text-white text-[9px] font-bold px-2 py-0.5 rounded">
+                    NO MASK DETECTED · 96.4% confidence
+                </div>
+                <!-- Top overlay info -->
+                <div class="absolute top-4 left-4 flex items-center gap-3">
+                    <div class="flex items-center gap-2 bg-black/50 backdrop-blur-md px-3 py-1.5 rounded-full">
+                        <div class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></div>
+                        <span class="text-[10px] text-white font-bold uppercase tracking-widest">REC</span>
+                    </div>
+                    <div class="bg-black/50 backdrop-blur-md px-3 py-1.5 rounded-full">
+                        <span class="text-[10px] text-white font-mono font-bold">CAM-C-02 · 14:23:41</span>
+                    </div>
+                </div>
+                <!-- Bottom overlay: playback controls -->
+                <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                    <div class="flex items-center gap-4">
+                        <button class="text-white hover:text-primary-fixed transition-colors">
+                            <span class="material-symbols-outlined">skip_previous</span>
+                        </button>
+                        <button class="w-10 h-10 bg-white/20 backdrop-blur rounded-full flex items-center justify-center text-white hover:bg-white/30 transition-colors">
+                            <span class="material-symbols-outlined">play_arrow</span>
+                        </button>
+                        <button class="text-white hover:text-primary-fixed transition-colors">
+                            <span class="material-symbols-outlined">skip_next</span>
+                        </button>
+                        <div class="flex-1 mx-4">
+                            <div class="w-full h-1 bg-white/20 rounded-full overflow-hidden">
+                                <div class="bg-error h-full rounded-full" style="width: 65%"></div>
+                            </div>
+                        </div>
+                        <span class="text-[10px] text-white/70 font-mono">-00:32 / 02:14</span>
+                        <button class="text-white hover:text-primary-fixed transition-colors">
+                            <span class="material-symbols-outlined text-lg">slow_motion_video</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <!-- Snapshot Timeline -->
+            <div class="p-4 bg-slate-50/50 border-t border-outline-variant/10">
+                <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3">Event Timeline Snapshots</p>
+                <div class="flex gap-3 overflow-x-auto no-scrollbar">
+                    <div class="flex-shrink-0 w-24 h-16 rounded-lg overflow-hidden border-2 border-error cursor-pointer relative">
+                        <img alt="Snapshot 14:23:41" class="w-full h-full object-cover object-top" src="/static/screenshots/dd/without_mask.jpg"/>
+                        <div class="absolute bottom-0 left-0 right-0 bg-error/80 text-white text-[8px] font-mono font-bold text-center py-0.5">14:23:41</div>
+                    </div>
+                    <div class="flex-shrink-0 w-24 h-16 rounded-lg overflow-hidden border border-outline-variant/20 cursor-pointer relative opacity-70 hover:opacity-100 transition-opacity">
+                        <img alt="Snapshot 14:23:30" class="w-full h-full object-cover object-top" src="/static/screenshots/dd/without_mask.jpg"/>
+                        <div class="absolute bottom-0 left-0 right-0 bg-black/60 text-white text-[8px] font-mono font-bold text-center py-0.5">14:23:30</div>
+                    </div>
+                    <div class="flex-shrink-0 w-24 h-16 rounded-lg overflow-hidden border border-outline-variant/20 cursor-pointer relative opacity-70 hover:opacity-100 transition-opacity">
+                        <img alt="Snapshot 14:23:20" class="w-full h-full object-cover object-top" src="/static/screenshots/dd/without_mask.jpg"/>
+                        <div class="absolute bottom-0 left-0 right-0 bg-black/60 text-white text-[8px] font-mono font-bold text-center py-0.5">14:23:20</div>
+                    </div>
+                    <div class="flex-shrink-0 w-24 h-16 rounded-lg overflow-hidden border border-outline-variant/20 cursor-pointer relative opacity-70 hover:opacity-100 transition-opacity">
+                        <img alt="Snapshot 14:23:10" class="w-full h-full object-cover object-top" src="/static/screenshots/dd/without_mask.jpg"/>
+                        <div class="absolute bottom-0 left-0 right-0 bg-black/60 text-white text-[8px] font-mono font-bold text-center py-0.5">14:23:10</div>
+                    </div>
+                    <div class="flex-shrink-0 w-24 h-16 rounded-lg overflow-hidden border border-outline-variant/20 cursor-pointer relative opacity-70 hover:opacity-100 transition-opacity">
+                        <div class="w-full h-full bg-slate-200 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-slate-400">videocam</span>
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 bg-black/60 text-white text-[8px] font-mono font-bold text-center py-0.5">14:20:30</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI Analysis -->
+        <div class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/10 p-6">
+            <div class="flex items-center gap-3 mb-5">
+                <div class="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-primary text-lg">auto_awesome</span>
+                </div>
+                <h4 class="font-headline font-bold text-on-surface">AI Analysis</h4>
+                <span class="px-2 py-0.5 rounded text-[8px] bg-primary-fixed text-on-primary-fixed-variant font-bold uppercase">Auto-Generated</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                <div class="bg-surface-container-low p-4 rounded-xl">
+                    <p class="text-[10px] font-label font-bold text-slate-400 uppercase tracking-widest mb-1">Detection Model</p>
+                    <p class="text-sm font-bold text-on-surface">PPE Compliance v2.1</p>
+                </div>
+                <div class="bg-surface-container-low p-4 rounded-xl">
+                    <p class="text-[10px] font-label font-bold text-slate-400 uppercase tracking-widest mb-1">Confidence Score</p>
+                    <div class="flex items-center gap-2">
+                        <p class="text-sm font-bold text-error">96.4%</p>
+                        <div class="flex-1 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="bg-error h-full rounded-full" style="width: 96.4%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-surface-container-low p-4 rounded-xl">
+                    <p class="text-[10px] font-label font-bold text-slate-400 uppercase tracking-widest mb-1">Processing Time</p>
+                    <p class="text-sm font-bold text-on-surface">0.21s</p>
+                </div>
+            </div>
+            <div class="bg-surface-container-low/50 p-4 rounded-xl border border-outline-variant/10">
+                <p class="text-[10px] font-label font-bold text-slate-400 uppercase tracking-widest mb-2">AI Summary</p>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    Staff member detected at <span class="font-bold text-on-surface">Counter — Station 2</span> without a required face mask.
+                    PPE compliance model flagged a <span class="font-bold text-error">mask absence</span> for a continuous duration of 3 minutes 12 seconds.
+                    This violates Dunkin' Donuts hygiene protocol DDP-009 with <span class="font-bold text-on-surface">96.4% confidence</span>.
+                    Recommend immediate verbal reminder to staff and log incident for compliance review.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Right Column: Alert Metadata + Timeline -->
+    <div class="col-span-12 lg:col-span-4 space-y-6">
+
+        <!-- Alert Info Card -->
+        <div class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/10 p-6">
+            <h4 class="font-headline font-bold text-on-surface mb-5">Alert Information</h4>
+            <div class="space-y-4">
+                <div class="flex justify-between items-center py-2 border-b border-outline-variant/5">
+                    <span class="text-[11px] font-label font-bold text-slate-400 uppercase tracking-widest">Alert ID</span>
+                    <span class="font-mono text-xs font-bold text-on-surface">#AI-9943</span>
+                </div>
+                <div class="flex justify-between items-center py-2 border-b border-outline-variant/5">
+                    <span class="text-[11px] font-label font-bold text-slate-400 uppercase tracking-widest">Type</span>
+                    <span class="text-xs font-bold text-on-surface">No Mask Detected</span>
+                </div>
+                <div class="flex justify-between items-center py-2 border-b border-outline-variant/5">
+                    <span class="text-[11px] font-label font-bold text-slate-400 uppercase tracking-widest">Severity</span>
+                    <span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container text-[10px] font-bold uppercase">Critical</span>
+                </div>
+                <div class="flex justify-between items-center py-2 border-b border-outline-variant/5">
+                    <span class="text-[11px] font-label font-bold text-slate-400 uppercase tracking-widest">Status</span>
+                    <span class="flex items-center gap-1.5 text-error text-[10px] font-bold uppercase">
+                        <span class="w-1.5 h-1.5 rounded-full bg-error animate-pulse"></span> Active
+                    </span>
+                </div>
+                <div class="flex justify-between items-center py-2 border-b border-outline-variant/5">
+                    <span class="text-[11px] font-label font-bold text-slate-400 uppercase tracking-widest">Triggered</span>
+                    <span class="font-mono text-xs text-on-surface">14:23:41 · Today</span>
+                </div>
+                <div class="flex justify-between items-center py-2 border-b border-outline-variant/5">
+                    <span class="text-[11px] font-label font-bold text-slate-400 uppercase tracking-widest">Camera</span>
+                    <span class="font-mono text-xs text-on-surface">CAM-C-02</span>
+                </div>
+                <div class="flex justify-between items-center py-2 border-b border-outline-variant/5">
+                    <span class="text-[11px] font-label font-bold text-slate-400 uppercase tracking-widest">Zone</span>
+                    <span class="text-xs font-bold text-on-surface">Counter — Station 2</span>
+                </div>
+                <div class="flex justify-between items-center py-2">
+                    <span class="text-[11px] font-label font-bold text-slate-400 uppercase tracking-widest">Assigned To</span>
+                    <div class="flex items-center gap-2">
+                        <div class="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-primary text-xs">person</span>
+                        </div>
+                        <span class="text-xs font-bold text-on-surface">Ahmed K.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Activity Timeline -->
+        <div class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/10 p-6">
+            <h4 class="font-headline font-bold text-on-surface mb-5">Activity Log</h4>
+            <div class="space-y-0">
+                <!-- Event 1 -->
+                <div class="flex gap-3">
+                    <div class="flex flex-col items-center">
+                        <div class="w-3 h-3 rounded-full bg-error border-2 border-error/30"></div>
+                        <div class="w-[2px] h-full bg-slate-100 my-1"></div>
+                    </div>
+                    <div class="pb-5">
+                        <p class="text-xs font-bold text-on-surface">Alert Triggered</p>
+                        <p class="text-[10px] text-slate-500 mt-0.5">No mask detected by PPE Compliance model</p>
+                        <p class="text-[10px] font-mono text-slate-400 mt-1">14:23:41</p>
+                    </div>
+                </div>
+                <!-- Event 2 -->
+                <div class="flex gap-3">
+                    <div class="flex flex-col items-center">
+                        <div class="w-3 h-3 rounded-full bg-amber-500 border-2 border-amber-200"></div>
+                        <div class="w-[2px] h-full bg-slate-100 my-1"></div>
+                    </div>
+                    <div class="pb-5">
+                        <p class="text-xs font-bold text-on-surface">Notification Sent</p>
+                        <p class="text-[10px] text-slate-500 mt-0.5">Push notification → Ahmed K. (Shift Lead)</p>
+                        <p class="text-[10px] font-mono text-slate-400 mt-1">14:23:44</p>
+                    </div>
+                </div>
+                <!-- Event 3 -->
+                <div class="flex gap-3">
+                    <div class="flex flex-col items-center">
+                        <div class="w-3 h-3 rounded-full bg-primary border-2 border-primary-fixed"></div>
+                        <div class="w-[2px] h-full bg-slate-100 my-1"></div>
+                    </div>
+                    <div class="pb-5">
+                        <p class="text-xs font-bold text-on-surface">Alert Acknowledged</p>
+                        <p class="text-[10px] text-slate-500 mt-0.5">Ahmed K. acknowledged via mobile app</p>
+                        <p class="text-[10px] font-mono text-slate-400 mt-1">14:24:10</p>
+                    </div>
+                </div>
+                <!-- Event 4 -->
+                <div class="flex gap-3">
+                    <div class="flex flex-col items-center">
+                        <div class="w-3 h-3 rounded-full bg-primary border-2 border-primary-fixed"></div>
+                        <div class="w-[2px] h-full bg-slate-100 my-1"></div>
+                    </div>
+                    <div class="pb-5">
+                        <p class="text-xs font-bold text-on-surface">Escalation Triggered</p>
+                        <p class="text-[10px] text-slate-500 mt-0.5">Auto-escalated to Branch Manager (Ali)</p>
+                        <p class="text-[10px] font-mono text-slate-400 mt-1">14:25:00</p>
+                    </div>
+                </div>
+                <!-- Event 5 (current) -->
+                <div class="flex gap-3">
+                    <div class="flex flex-col items-center">
+                        <div class="w-3 h-3 rounded-full bg-slate-300 border-2 border-slate-200 animate-pulse"></div>
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold text-slate-400">Awaiting Resolution</p>
+                        <p class="text-[10px] text-slate-400 mt-0.5">On-site inspection in progress</p>
+                        <p class="text-[10px] font-mono text-slate-400 mt-1">Now</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Related Alerts -->
+        <div class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/10 p-6">
+            <h4 class="font-headline font-bold text-on-surface mb-4">Related Alerts</h4>
+            <div class="space-y-3">
+                <a href="/alerts" class="flex items-center justify-between p-3 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer group">
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-amber-500 text-lg">masks</span>
+                        <div>
+                            <p class="text-xs font-bold text-on-surface group-hover:text-primary transition-colors">No Mask — Counter Station 1</p>
+                            <p class="text-[10px] text-slate-400 font-mono">Yesterday · 11:20</p>
+                        </div>
+                    </div>
+                    <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 text-[9px] font-bold uppercase">Warning</span>
+                </a>
+                <a href="/alerts" class="flex items-center justify-between p-3 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer group">
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-primary text-lg">sanitizer</span>
+                        <div>
+                            <p class="text-xs font-bold text-on-surface group-hover:text-primary transition-colors">Hygiene Protocol Violation</p>
+                            <p class="text-[10px] text-slate-400 font-mono">Mar 28 · 09:15</p>
+                        </div>
+                    </div>
+                    <span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant text-[9px] font-bold uppercase">Resolved</span>
+                </a>
+                <a href="/alerts" class="flex items-center justify-between p-3 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer group">
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-slate-400 text-lg">engineering</span>
+                        <div>
+                            <p class="text-xs font-bold text-on-surface group-hover:text-primary transition-colors">PPE Audit Scheduled</p>
+                            <p class="text-[10px] text-slate-400 font-mono">Mar 25 · 08:00</p>
+                        </div>
+                    </div>
+                    <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 text-[9px] font-bold uppercase">Info</span>
+                </a>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- Response Actions -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/10 p-6">
+    <h4 class="font-headline font-bold text-on-surface mb-4">Quick Actions</h4>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <button class="flex flex-col items-center gap-2 p-4 rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors group">
+            <div class="w-12 h-12 rounded-full bg-error/10 flex items-center justify-center group-hover:scale-110 transition-transform">
+                <span class="material-symbols-outlined text-error text-xl">emergency</span>
+            </div>
+            <span class="text-xs font-bold text-on-surface">Warn Staff</span>
+            <span class="text-[10px] text-slate-400">Issue verbal warning</span>
+        </button>
+        <button class="flex flex-col items-center gap-2 p-4 rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors group">
+            <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center group-hover:scale-110 transition-transform">
+                <span class="material-symbols-outlined text-primary text-xl">assignment</span>
+            </div>
+            <span class="text-xs font-bold text-on-surface">Log Incident</span>
+            <span class="text-[10px] text-slate-400">Compliance record</span>
+        </button>
+        <button class="flex flex-col items-center gap-2 p-4 rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors group">
+            <div class="w-12 h-12 rounded-full bg-amber-500/10 flex items-center justify-center group-hover:scale-110 transition-transform">
+                <span class="material-symbols-outlined text-amber-600 text-xl">share</span>
+            </div>
+            <span class="text-xs font-bold text-on-surface">Share Report</span>
+            <span class="text-[10px] text-slate-400">Email / WhatsApp</span>
+        </button>
+        <button class="flex flex-col items-center gap-2 p-4 rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors group">
+            <div class="w-12 h-12 rounded-full bg-slate-500/10 flex items-center justify-center group-hover:scale-110 transition-transform">
+                <span class="material-symbols-outlined text-slate-500 text-xl">note_add</span>
+            </div>
+            <span class="text-xs font-bold text-on-surface">Add Note</span>
+            <span class="text-[10px] text-slate-400">Log observation</span>
+        </button>
+    </div>
+</div>
+
+{% endblock %}

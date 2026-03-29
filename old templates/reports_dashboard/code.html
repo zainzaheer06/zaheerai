@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Reports — Zaheer AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-container-highest": "#d3e4fe",
+              "surface": "#f8f9ff",
+              "tertiary": "#005c52",
+              "surface-container": "#e5eeff",
+              "primary-fixed": "#9cf2e8",
+              "on-tertiary-container": "#84ffec",
+              "surface-variant": "#d3e4fe",
+              "tertiary-container": "#00776b",
+              "inverse-surface": "#213145",
+              "on-background": "#0b1c30",
+              "on-secondary": "#ffffff",
+              "surface-bright": "#f8f9ff",
+              "primary-fixed-dim": "#80d5cb",
+              "secondary-fixed": "#d8e3fb",
+              "inverse-on-surface": "#eaf1ff",
+              "on-primary": "#ffffff",
+              "outline": "#6e7977",
+              "on-secondary-container": "#586377",
+              "error-container": "#ffdad6",
+              "on-error": "#ffffff",
+              "on-surface-variant": "#3e4947",
+              "primary-container": "#0f766e",
+              "background": "#f8f9ff",
+              "on-primary-fixed": "#00201d",
+              "on-tertiary": "#ffffff",
+              "on-primary-fixed-variant": "#00504a",
+              "on-tertiary-fixed-variant": "#005048",
+              "surface-container-low": "#eff4ff",
+              "outline-variant": "#bdc9c6",
+              "on-primary-container": "#a3faef",
+              "primary": "#005c55",
+              "on-secondary-fixed": "#111c2d",
+              "secondary": "#545f73",
+              "on-tertiary-fixed": "#00201c",
+              "surface-container-high": "#dce9ff",
+              "on-surface": "#0b1c30",
+              "secondary-fixed-dim": "#bcc7de",
+              "inverse-primary": "#80d5cb",
+              "tertiary-fixed": "#71f8e4",
+              "surface-tint": "#006a63",
+              "on-error-container": "#93000a",
+              "secondary-container": "#d5e0f8",
+              "on-secondary-fixed-variant": "#3c475a",
+              "error": "#ba1a1a",
+              "surface-container-lowest": "#ffffff",
+              "surface-dim": "#cbdbf5",
+              "tertiary-fixed-dim": "#4fdbc8"
+            },
+            fontFamily: {
+              "headline": ["Plus Jakarta Sans"],
+              "body": ["Inter"],
+              "label": ["Inter"],
+              "mono": ["IBM Plex Mono"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .glass-effect {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(12px);
+      }
+      .btn-primary-gradient {
+        background: linear-gradient(135deg, #005c55 0%, #0f766e 100%);
+      }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface">
+<!-- SideNavBar (Shared Component) -->
+<aside class="fixed left-0 top-0 h-screen w-[260px] bg-slate-50 dark:bg-slate-900 flex flex-col py-6 px-4 no-border font-['Plus_Jakarta_Sans'] font-medium text-sm tracking-tight z-50">
+<div class="mb-8 px-2 flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-teal-800 flex items-center justify-center overflow-hidden">
+<img alt="Zaheer AI Logo" class="w-8 h-8" data-alt="Abstract geometric teal logo for AI brand" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvx3dVfqOTJhAY3luK38-RujhT6aqtM97UdF8ReM8dbR4WS0j9Z3SswZnyipIXaJCQz-AQBzdoIxGh8ThO7SJ2XHo57nD3naVVxIw1NDFV3py15FNC_SkvgWuS60FbRTQpXPazdmw69Z7TRBJ0-mmvBP_M_icW8oy_EZVry14VL2xLWf0Pbp63ghawpu4OJaKpgPvs0gIMZwORCs4tUXPI0mXLuz7fxRxEfLrEvXsW6qOA3jdfWe-oXFUWFdCaL-vq6w65JW0CJPoU"/>
+</div>
+<div>
+<h1 class="text-xl font-bold text-teal-800 dark:text-teal-200 leading-tight">Zaheer AI</h1>
+<p class="text-[10px] text-slate-500 uppercase tracking-widest">Restaurant Intelligence</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<!-- Active State Logic: Mapping "Reports" as active tab -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="restaurant">restaurant</span>
+<span>Operations</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="security_update_good">security_update_good</span>
+<span>Safety &amp; Compliance</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span>Customer Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="privacy_tip">privacy_tip</span>
+<span>Security</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="videocam">videocam</span>
+<span>Cameras &amp; Zones</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="notifications_active">notifications_active</span>
+<span>Alerts Center</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-teal-700 dark:text-teal-400 font-semibold border-l-4 border-teal-600 bg-teal-50/50 dark:bg-teal-900/20" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span>Reports</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 border-t border-slate-200 dark:border-slate-800">
+<button class="w-full text-left px-3 py-3 rounded-xl bg-teal-50 dark:bg-teal-950/30 text-teal-800 dark:text-teal-200 flex items-center gap-3 group transition-all active:scale-[0.99]">
+<div class="p-1.5 bg-teal-600 rounded-md text-white">
+<span class="material-symbols-outlined text-sm" data-icon="location_on">location_on</span>
+</div>
+<div class="overflow-hidden">
+<p class="text-[10px] text-teal-600 font-bold uppercase tracking-wider">Current Venue</p>
+<p class="truncate font-semibold">Al Baik — Riyadh Main</p>
+</div>
+</button>
+</div>
+</aside>
+<!-- TopNavBar (Shared Component) -->
+<header class="fixed top-0 right-0 w-[calc(100%-260px)] h-16 z-40 bg-white/70 dark:bg-slate-950/70 backdrop-blur-xl border-b border-slate-100 dark:border-slate-800 flex justify-between items-center px-8">
+<div class="flex items-center gap-8">
+<h2 class="font-headline font-bold text-lg text-on-surface">Intelligence Reports</h2>
+<nav class="flex gap-6">
+<a class="text-slate-500 hover:text-teal-600 font-['Plus_Jakarta_Sans'] text-sm transition-all" href="#">Dashboard</a>
+<a class="text-teal-700 font-bold border-b-2 border-teal-600 pb-1 font-['Plus_Jakarta_Sans'] text-sm" href="#">Reports</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-slate-100 transition-colors">
+<span class="material-symbols-outlined text-slate-500" data-icon="notifications">notifications</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-slate-100 transition-colors">
+<span class="material-symbols-outlined text-slate-500" data-icon="calendar_today">calendar_today</span>
+</button>
+</div>
+<div class="h-8 w-[1px] bg-slate-200 mx-2"></div>
+<div class="flex items-center gap-3 pl-2">
+<img alt="Admin Avatar" class="w-8 h-8 rounded-full border border-teal-100" data-alt="Professional avatar icon for system administrator" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0s7wVeZiHUy_Wr_ctCVIMOBZJx2XBjsmTd8bDzKv10GnvD5lLesLXw4oO1EWy4p71_9ArsUVJjKxBhORGE-QG6-Vvk9QB3c-fS5SpGTtTDs5X_QDWKU699IPSCJq0ra8TGBF0lnz8puxu1rNa2_2TXlpZxBflEJk8s1a17Z0c2Ti_qVlgtZ2cVZycN8M6irGKamWYZz6YTnepREReMkemtLXz-1ky31PoXia0GZHA_R4tLV68qeIOqxgKRerI2Pk7-zs4UPDFpiw4"/>
+<span class="text-sm font-medium">Administrator</span>
+</div>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="ml-[260px] pt-24 pb-12 px-8 min-h-screen">
+<!-- Quick Report Cards (Bento Grid) -->
+<section class="mb-12">
+<div class="flex items-center justify-between mb-6">
+<div>
+<h3 class="font-headline text-xl font-semibold text-on-surface">On-Demand Reports</h3>
+<p class="text-sm text-secondary">Instantly generate situational intelligence reports based on live feeds.</p>
+</div>
+<div class="flex items-center gap-2 px-3 py-1.5 bg-surface-container-low rounded-lg border border-outline-variant/15">
+<span class="material-symbols-outlined text-sm text-primary" data-icon="info">info</span>
+<span class="text-xs font-medium uppercase tracking-wider text-secondary">Sync Status: Active</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Daily Summary -->
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/10 shadow-sm flex flex-col justify-between group hover:shadow-md transition-all">
+<div>
+<div class="w-12 h-12 rounded-xl bg-teal-50 flex items-center justify-center mb-4 group-hover:bg-teal-100 transition-colors">
+<span class="material-symbols-outlined text-teal-700" data-icon="today">today</span>
+</div>
+<h4 class="font-headline font-bold text-lg mb-1">Daily Summary</h4>
+<p class="text-sm text-secondary mb-4 leading-relaxed">Comprehensive breakdown of today's operational flow, occupancy peaks, and alert frequency.</p>
+</div>
+<button class="btn-primary-gradient text-white px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-sm" data-icon="bolt">bolt</span>
+                        Generate Now
+                    </button>
+</div>
+<!-- Weekly Compliance -->
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/10 shadow-sm flex flex-col justify-between group hover:shadow-md transition-all">
+<div>
+<div class="w-12 h-12 rounded-xl bg-surface-container-low flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="verified_user">verified_user</span>
+</div>
+<h4 class="font-headline font-bold text-lg mb-1">Weekly Compliance</h4>
+<p class="text-sm text-secondary mb-4 leading-relaxed">Regulatory health check including kitchen hygiene protocol tracking and staff safety metrics.</p>
+</div>
+<button class="bg-surface-container-high text-on-surface px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 hover:bg-surface-variant transition-colors active:scale-95">
+<span class="material-symbols-outlined text-sm" data-icon="history">history</span>
+                        View Previous
+                    </button>
+</div>
+<!-- Monthly Customer Analytics -->
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/10 shadow-sm flex flex-col justify-between group hover:shadow-md transition-all relative overflow-hidden">
+<!-- Subtle pattern overlay -->
+<div class="absolute top-0 right-0 p-4 opacity-5">
+<span class="material-symbols-outlined text-8xl" data-icon="monitoring">monitoring</span>
+</div>
+<div>
+<div class="w-12 h-12 rounded-xl bg-primary-fixed flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-primary" data-icon="person_search">person_search</span>
+</div>
+<h4 class="font-headline font-bold text-lg mb-1">Customer Analytics</h4>
+<p class="text-sm text-secondary mb-4 leading-relaxed">Deep dive into dwell times, recurring visitor patterns, and zone-based heatmaps.</p>
+</div>
+<button class="btn-primary-gradient text-white px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-sm" data-icon="auto_awesome">auto_awesome</span>
+                        Generate Monthly
+                    </button>
+</div>
+</div>
+</section>
+<!-- Main Content Area: Two Columns -->
+<div class="grid grid-cols-12 gap-8">
+<!-- Scheduled Reports Table (Asymmetric Wide Column) -->
+<div class="col-span-12 lg:col-span-8 space-y-6">
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/10 shadow-sm overflow-hidden">
+<div class="px-6 py-5 border-b border-surface-container flex items-center justify-between">
+<h3 class="font-headline font-semibold text-on-surface">Scheduled Reports Pipeline</h3>
+<button class="text-primary text-sm font-bold flex items-center gap-1 hover:underline">
+<span class="material-symbols-outlined text-sm" data-icon="add_circle">add_circle</span>
+                            Schedule New
+                        </button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-low/50">
+<tr>
+<th class="px-6 py-4 text-[10px] font-bold text-secondary uppercase tracking-widest">Report Name</th>
+<th class="px-6 py-4 text-[10px] font-bold text-secondary uppercase tracking-widest">Frequency</th>
+<th class="px-6 py-4 text-[10px] font-bold text-secondary uppercase tracking-widest">Recipients</th>
+<th class="px-6 py-4 text-[10px] font-bold text-secondary uppercase tracking-widest">Status</th>
+<th class="px-6 py-4 text-[10px] font-bold text-secondary uppercase tracking-widest">Last Run</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container">
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="px-6 py-4 font-medium text-sm">Peak Hours Heatmap</td>
+<td class="px-6 py-4 font-mono text-xs">DAILY / 23:00</td>
+<td class="px-6 py-4">
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full border-2 border-white bg-teal-100 flex items-center justify-center text-[8px] font-bold">JD</div>
+<div class="w-6 h-6 rounded-full border-2 border-white bg-slate-100 flex items-center justify-center text-[8px] font-bold">AK</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded-full bg-primary-fixed text-[10px] font-bold text-on-primary-fixed uppercase tracking-tight">Active</span>
+</td>
+<td class="px-6 py-4 font-mono text-xs text-secondary">2023-11-20</td>
+</tr>
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="px-6 py-4 font-medium text-sm">Security Incident Log</td>
+<td class="px-6 py-4 font-mono text-xs">EVENT-BASED</td>
+<td class="px-6 py-4">
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full border-2 border-white bg-slate-800 text-white flex items-center justify-center text-[8px] font-bold">HQ</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded-full bg-primary-fixed text-[10px] font-bold text-on-primary-fixed uppercase tracking-tight">Active</span>
+</td>
+<td class="px-6 py-4 font-mono text-xs text-secondary">2023-11-18</td>
+</tr>
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="px-6 py-4 font-medium text-sm">Staff Attendance Audit</td>
+<td class="px-6 py-4 font-mono text-xs">WEEKLY / MON</td>
+<td class="px-6 py-4">
+<div class="flex items-center text-xs text-secondary">Admin Only</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded-full bg-surface-container text-[10px] font-bold text-secondary uppercase tracking-tight">Paused</span>
+</td>
+<td class="px-6 py-4 font-mono text-xs text-secondary">2023-11-13</td>
+</tr>
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="px-6 py-4 font-medium text-sm">Queue Efficiency Metric</td>
+<td class="px-6 py-4 font-mono text-xs">DAILY / 08:00</td>
+<td class="px-6 py-4">
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full border-2 border-white bg-teal-100 flex items-center justify-center text-[8px] font-bold">SM</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded-full bg-primary-fixed text-[10px] font-bold text-on-primary-fixed uppercase tracking-tight">Active</span>
+</td>
+<td class="px-6 py-4 font-mono text-xs text-secondary">2023-11-20</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Export Settings Card -->
+<div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/10 flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-lowest flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary" data-icon="settings_suggest">settings_suggest</span>
+</div>
+<div>
+<p class="font-bold text-sm">Global Export Format</p>
+<p class="text-xs text-secondary">Currently configured to PDF (High Res) with Raw CSV Attachments.</p>
+</div>
+</div>
+<button class="px-4 py-2 bg-surface-container-lowest border border-outline-variant/30 rounded-lg text-sm font-semibold hover:bg-white transition-colors">Modify Config</button>
+</div>
+</div>
+<!-- Recent Reports List (Narrow Insights Column) -->
+<div class="col-span-12 lg:col-span-4 space-y-6">
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/10 shadow-sm p-6">
+<div class="flex items-center justify-between mb-6">
+<h3 class="font-headline font-semibold text-on-surface">Vault</h3>
+<span class="text-[10px] font-bold text-secondary uppercase tracking-widest">Recent Downloads</span>
+</div>
+<ul class="space-y-4">
+<li class="group">
+<div class="flex items-center gap-4 p-3 rounded-lg hover:bg-surface-container-low transition-all border border-transparent hover:border-outline-variant/10 cursor-pointer">
+<div class="w-10 h-10 rounded bg-red-50 flex items-center justify-center">
+<span class="material-symbols-outlined text-red-600" data-icon="picture_as_pdf">picture_as_pdf</span>
+</div>
+<div class="flex-1 overflow-hidden">
+<p class="text-sm font-semibold truncate">Q3_Ops_Full_Review.pdf</p>
+<p class="font-mono text-[10px] text-secondary">2.4 MB • 4 mins ago</p>
+</div>
+<span class="material-symbols-outlined text-secondary group-hover:text-primary transition-colors" data-icon="download">download</span>
+</div>
+</li>
+<li class="group">
+<div class="flex items-center gap-4 p-3 rounded-lg hover:bg-surface-container-low transition-all border border-transparent hover:border-outline-variant/10 cursor-pointer">
+<div class="w-10 h-10 rounded bg-teal-50 flex items-center justify-center">
+<span class="material-symbols-outlined text-teal-600" data-icon="csv">csv</span>
+</div>
+<div class="flex-1 overflow-hidden">
+<p class="text-sm font-semibold truncate">Daily_Dwell_Raw_201123.csv</p>
+<p class="font-mono text-[10px] text-secondary">842 KB • 2 hours ago</p>
+</div>
+<span class="material-symbols-outlined text-secondary group-hover:text-primary transition-colors" data-icon="download">download</span>
+</div>
+</li>
+<li class="group">
+<div class="flex items-center gap-4 p-3 rounded-lg hover:bg-surface-container-low transition-all border border-transparent hover:border-outline-variant/10 cursor-pointer">
+<div class="w-10 h-10 rounded bg-blue-50 flex items-center justify-center">
+<span class="material-symbols-outlined text-blue-600" data-icon="analytics">analytics</span>
+</div>
+<div class="flex-1 overflow-hidden">
+<p class="text-sm font-semibold truncate">Zone_Efficiency_Report.pdf</p>
+<p class="font-mono text-[10px] text-secondary">1.1 MB • Yesterday</p>
+</div>
+<span class="material-symbols-outlined text-secondary group-hover:text-primary transition-colors" data-icon="download">download</span>
+</div>
+</li>
+<li class="group">
+<div class="flex items-center gap-4 p-3 rounded-lg hover:bg-surface-container-low transition-all border border-transparent hover:border-outline-variant/10 cursor-pointer">
+<div class="w-10 h-10 rounded bg-red-50 flex items-center justify-center">
+<span class="material-symbols-outlined text-red-600" data-icon="picture_as_pdf">picture_as_pdf</span>
+</div>
+<div class="flex-1 overflow-hidden">
+<p class="text-sm font-semibold truncate">Compliance_Safety_W46.pdf</p>
+<p class="font-mono text-[10px] text-secondary">3.8 MB • 2 days ago</p>
+</div>
+<span class="material-symbols-outlined text-secondary group-hover:text-primary transition-colors" data-icon="download">download</span>
+</div>
+</li>
+<li class="group">
+<div class="flex items-center gap-4 p-3 rounded-lg hover:bg-surface-container-low transition-all border border-transparent hover:border-outline-variant/10 cursor-pointer">
+<div class="w-10 h-10 rounded bg-amber-50 flex items-center justify-center">
+<span class="material-symbols-outlined text-amber-600" data-icon="folder_zip">folder_zip</span>
+</div>
+<div class="flex-1 overflow-hidden">
+<p class="text-sm font-semibold truncate">Archive_October_All.zip</p>
+<p class="font-mono text-[10px] text-secondary">42 MB • 5 days ago</p>
+</div>
+<span class="material-symbols-outlined text-secondary group-hover:text-primary transition-colors" data-icon="download">download</span>
+</div>
+</li>
+</ul>
+<button class="w-full mt-6 py-3 border border-outline-variant/20 rounded-xl text-xs font-bold uppercase tracking-widest text-secondary hover:bg-surface-container-low transition-colors">Access Full Archive</button>
+</div>
+<!-- Insights Sidebar Card -->
+<div class="bg-primary-container p-6 rounded-xl text-on-primary-container relative overflow-hidden">
+<div class="absolute -right-4 -bottom-4 opacity-20">
+<span class="material-symbols-outlined text-9xl" data-icon="database">database</span>
+</div>
+<h4 class="font-headline font-bold text-lg mb-2">Storage Usage</h4>
+<div class="mb-4">
+<div class="flex justify-between text-xs mb-1">
+<span>Intelligence Cache</span>
+<span class="font-mono">82% Full</span>
+</div>
+<div class="w-full bg-white/20 h-2 rounded-full overflow-hidden">
+<div class="bg-primary-fixed-dim h-full" style="width: 82%"></div>
+</div>
+</div>
+<p class="text-xs opacity-80 leading-relaxed mb-4">Historical data beyond 90 days is moved to deep-cold storage. Request recovery via settings.</p>
+<button class="text-xs font-bold underline">Manage Retention Policy</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Contextual FAB (Suppressed on Reports screen as per UX guidelines: suppressed on Details/Transaction screens) -->
+<!-- However, if deemed "Dashboard-like", we could render it. Based on the "Task-Focused" rule, we omit for focus. -->
+</body></html>

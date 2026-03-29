@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Zaheer AI — Operations Intelligence</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-container-highest": "#d3e4fe",
+                        "surface": "#f8f9ff",
+                        "tertiary": "#005c52",
+                        "surface-container": "#e5eeff",
+                        "primary-fixed": "#9cf2e8",
+                        "on-tertiary-container": "#84ffec",
+                        "surface-variant": "#d3e4fe",
+                        "tertiary-container": "#00776b",
+                        "inverse-surface": "#213145",
+                        "on-background": "#0b1c30",
+                        "on-secondary": "#ffffff",
+                        "surface-bright": "#f8f9ff",
+                        "primary-fixed-dim": "#80d5cb",
+                        "secondary-fixed": "#d8e3fb",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-primary": "#ffffff",
+                        "outline": "#6e7977",
+                        "on-secondary-container": "#586377",
+                        "error-container": "#ffdad6",
+                        "on-error": "#ffffff",
+                        "on-surface-variant": "#3e4947",
+                        "primary-container": "#0f766e",
+                        "background": "#f8f9ff",
+                        "on-primary-fixed": "#00201d",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed-variant": "#00504a",
+                        "on-tertiary-fixed-variant": "#005048",
+                        "surface-container-low": "#eff4ff",
+                        "outline-variant": "#bdc9c6",
+                        "on-primary-container": "#a3faef",
+                        "primary": "#005c55",
+                        "on-secondary-fixed": "#111c2d",
+                        "secondary": "#545f73",
+                        "on-tertiary-fixed": "#00201c",
+                        "surface-container-high": "#dce9ff",
+                        "on-surface": "#0b1c30",
+                        "secondary-fixed-dim": "#bcc7de",
+                        "inverse-primary": "#80d5cb",
+                        "tertiary-fixed": "#71f8e4",
+                        "surface-tint": "#006a63",
+                        "on-error-container": "#93000a",
+                        "secondary-container": "#d5e0f8",
+                        "on-secondary-fixed-variant": "#3c475a",
+                        "error": "#ba1a1a",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-dim": "#cbdbf5",
+                        "tertiary-fixed-dim": "#4fdbc8"
+                    },
+                    fontFamily: {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Inter"],
+                        "label": ["Inter"],
+                        "mono": ["IBM Plex Mono"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+        }
+        .primary-gradient {
+            background: linear-gradient(135deg, #005c55 0%, #0f766e 100%);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface antialiased">
+<!-- SideNavBar Shell -->
+<aside class="fixed left-0 top-0 h-screen w-[260px] border-r border-transparent bg-slate-50 dark:bg-slate-900 flex flex-col py-6 px-4 z-50">
+<div class="mb-10 px-2 flex items-center gap-3">
+<div class="w-10 h-10 primary-gradient rounded-xl flex items-center justify-center text-white shadow-lg">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">analytics</span>
+</div>
+<div>
+<h1 class="font-headline font-bold text-xl text-teal-800 dark:text-teal-200 tracking-tight">Zaheer AI</h1>
+<p class="text-[10px] uppercase tracking-widest text-slate-400 font-bold">Restaurant Intelligence</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<!-- Overview -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-500 hover:bg-slate-100 transition-colors duration-200 font-['Plus_Jakarta_Sans'] font-medium text-sm tracking-tight" href="#">
+<span class="material-symbols-outlined text-xl">dashboard</span>
+<span>Overview</span>
+</a>
+<!-- Operations (Active) -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-teal-700 dark:text-teal-400 font-semibold border-l-4 border-teal-600 bg-teal-50/50 dark:bg-teal-900/20 font-['Plus_Jakarta_Sans'] text-sm tracking-tight" href="#">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">restaurant</span>
+<span>Operations</span>
+</a>
+<!-- Safety -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-500 hover:bg-slate-100 transition-colors duration-200 font-['Plus_Jakarta_Sans'] font-medium text-sm tracking-tight" href="#">
+<span class="material-symbols-outlined text-xl">security_update_good</span>
+<span>Safety &amp; Compliance</span>
+</a>
+<!-- Analytics -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-500 hover:bg-slate-100 transition-colors duration-200 font-['Plus_Jakarta_Sans'] font-medium text-sm tracking-tight" href="#">
+<span class="material-symbols-outlined text-xl">analytics</span>
+<span>Customer Analytics</span>
+</a>
+<!-- Security -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-500 hover:bg-slate-100 transition-colors duration-200 font-['Plus_Jakarta_Sans'] font-medium text-sm tracking-tight" href="#">
+<span class="material-symbols-outlined text-xl">privacy_tip</span>
+<span>Security</span>
+</a>
+<!-- Cameras -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-500 hover:bg-slate-100 transition-colors duration-200 font-['Plus_Jakarta_Sans'] font-medium text-sm tracking-tight" href="#">
+<span class="material-symbols-outlined text-xl">videocam</span>
+<span>Cameras &amp; Zones</span>
+</a>
+<!-- Alerts -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-500 hover:bg-slate-100 transition-colors duration-200 font-['Plus_Jakarta_Sans'] font-medium text-sm tracking-tight" href="#">
+<span class="material-symbols-outlined text-xl">notifications_active</span>
+<span>Alerts Center</span>
+</a>
+<!-- Reports -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-500 hover:bg-slate-100 transition-colors duration-200 font-['Plus_Jakarta_Sans'] font-medium text-sm tracking-tight" href="#">
+<span class="material-symbols-outlined text-xl">description</span>
+<span>Reports</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 border-t border-slate-200/60">
+<button class="w-full text-left flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-500 hover:bg-slate-100 transition-colors duration-200 font-['Plus_Jakarta_Sans'] font-medium text-sm tracking-tight">
+<span class="material-symbols-outlined text-xl">settings</span>
+<span>Settings</span>
+</button>
+<div class="mt-4 p-3 bg-teal-900 text-white rounded-xl shadow-sm">
+<p class="text-[10px] font-bold opacity-60 mb-1 uppercase tracking-wider">Current Location</p>
+<p class="text-xs font-semibold leading-tight">Al Baik — Riyadh Main Branch</p>
+</div>
+</div>
+</aside>
+<!-- TopAppBar Shell -->
+<header class="fixed top-0 right-0 w-[calc(100%-260px)] h-16 glass-panel border-b border-slate-100 dark:border-slate-800 z-40 flex justify-between items-center px-8">
+<div class="flex items-center gap-6">
+<h2 class="font-headline font-bold text-lg text-on-surface">Operations Intelligence</h2>
+<nav class="flex gap-4">
+<a class="text-teal-700 font-bold border-b-2 border-teal-600 pb-1 text-sm font-['Plus_Jakarta_Sans']" href="#">Live Dashboard</a>
+<a class="text-slate-500 hover:text-teal-600 text-sm font-['Plus_Jakarta_Sans'] transition-all" href="#">Historical Trends</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-slate-500 hover:bg-slate-100">
+<span class="material-symbols-outlined">calendar_today</span>
+</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-slate-500 hover:bg-slate-100 relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border-2 border-white"></span>
+</button>
+<div class="h-8 w-[1px] bg-slate-200 mx-2"></div>
+<img alt="Admin Avatar" class="w-8 h-8 rounded-lg object-cover ring-2 ring-primary-fixed" data-alt="Professional male portrait for admin profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIfWRbEXn9QsU8WfOuHHB8gU0MNsVmTXZ_qo_DY3fgJFQ3E7_JRFXA-4SvoO_ie1CBvKB9cHPmBitBxYKxeXMZsljgHvFqH5Bmnk8wnDTbr29Ss3Bk6_T_qL4YsYriEhJ0NmFTJMNJvRZOVUUD-mag6P38NlNV2uehg-ydAK-q1ykzwijF7kUpqQ0M1pm1mIJcrwKIRMQiyWIxjBq-JUumLnMUNm86rP7QFRsbRGq9hZVWBxkMdETOh7l_4AbHocDhcB6wIGLfwY6J"/>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-[260px] pt-24 px-8 pb-12">
+<!-- Hero Metrics Row -->
+<div class="grid grid-cols-4 gap-6 mb-8">
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm">
+<p class="text-label-md text-slate-500 font-medium uppercase tracking-wider mb-2">Avg Wait Time</p>
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-headline font-bold text-on-surface">6.4</span>
+<span class="text-slate-400 font-mono text-sm">min</span>
+</div>
+<div class="mt-4 flex items-center text-xs text-primary font-semibold">
+<span class="material-symbols-outlined text-sm mr-1">trending_down</span>
+<span>12% from lunch peak</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm">
+<p class="text-label-md text-slate-500 font-medium uppercase tracking-wider mb-2">Max Wait Today</p>
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-headline font-bold text-on-surface">14</span>
+<span class="text-slate-400 font-mono text-sm">min</span>
+</div>
+<p class="text-xs text-slate-400 mt-4 font-mono">Recorded at 13:42 PM</p>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm">
+<p class="text-label-md text-slate-500 font-medium uppercase tracking-wider mb-2">Customers Served</p>
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-headline font-bold text-on-surface">312</span>
+<span class="material-symbols-outlined text-teal-600 ml-1">group</span>
+</div>
+<div class="mt-4 w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+<div class="bg-teal-600 h-full w-[78%]"></div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm">
+<p class="text-label-md text-slate-500 font-medium uppercase tracking-wider mb-2">Abandonment Rate</p>
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-headline font-bold text-on-surface">3.2</span>
+<span class="text-slate-400 font-mono text-sm">%</span>
+</div>
+<div class="mt-4 flex items-center text-xs text-error font-semibold">
+<span class="material-symbols-outlined text-sm mr-1">trending_up</span>
+<span>0.4% higher than avg</span>
+</div>
+</div>
+</div>
+<!-- Section 2A: Queue Analytics -->
+<div class="grid grid-cols-12 gap-8 mb-12">
+<div class="col-span-8 bg-surface-container-lowest p-8 rounded-xl shadow-sm">
+<div class="flex justify-between items-center mb-8">
+<div>
+<h3 class="text-headline-sm font-headline font-bold text-on-surface">Queue Length Over Time</h3>
+<p class="text-sm text-slate-400">Comparing real-time occupancy against 7-day trailing average</p>
+</div>
+<div class="flex gap-4">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-primary"></span>
+<span class="text-xs font-semibold text-slate-600">Today</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-slate-200"></span>
+<span class="text-xs font-semibold text-slate-600">7-Day Avg</span>
+</div>
+</div>
+</div>
+<!-- Visual Placeholder for Line Chart -->
+<div class="h-64 relative flex items-end gap-1">
+<div class="absolute inset-0 flex flex-col justify-between pointer-events-none">
+<div class="border-b border-slate-50 w-full h-0"></div>
+<div class="border-b border-slate-50 w-full h-0"></div>
+<div class="border-b border-slate-100 w-full h-0"></div>
+<div class="border-b border-slate-50 w-full h-0"></div>
+<div class="border-b border-slate-200 w-full h-0"></div>
+</div>
+<!-- Mock Data points -->
+<div class="flex-1 bg-slate-100 h-[30%] rounded-t-sm opacity-40"></div>
+<div class="flex-1 bg-slate-100 h-[35%] rounded-t-sm opacity-40"></div>
+<div class="flex-1 bg-slate-100 h-[50%] rounded-t-sm opacity-40"></div>
+<div class="flex-1 bg-slate-100 h-[45%] rounded-t-sm opacity-40"></div>
+<div class="flex-1 bg-slate-100 h-[60%] rounded-t-sm opacity-40"></div>
+<div class="flex-1 bg-slate-100 h-[85%] rounded-t-sm opacity-40"></div>
+<div class="flex-1 bg-teal-100 h-[95%] rounded-t-sm relative">
+<div class="absolute top-0 left-0 right-0 h-1 bg-primary"></div>
+</div>
+<div class="flex-1 bg-teal-100 h-[75%] rounded-t-sm relative">
+<div class="absolute top-0 left-0 right-0 h-1 bg-primary"></div>
+</div>
+<div class="flex-1 bg-teal-100 h-[40%] rounded-t-sm relative">
+<div class="absolute top-0 left-0 right-0 h-1 bg-primary"></div>
+</div>
+</div>
+<div class="flex justify-between mt-4 text-[10px] font-mono text-slate-400">
+<span>09:00</span><span>11:00</span><span>13:00</span><span>15:00</span><span>17:00</span><span>19:00</span><span>21:00</span>
+</div>
+</div>
+<div class="col-span-4 space-y-6">
+<!-- Status Card -->
+<div class="primary-gradient p-6 rounded-xl text-white shadow-xl flex items-center gap-4">
+<div class="bg-white/20 p-3 rounded-lg backdrop-blur-md">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">person_pin_circle</span>
+</div>
+<div>
+<p class="text-lg font-headline font-bold leading-tight">6 people in queue</p>
+<p class="text-sm opacity-80 font-medium">Est. wait: 8 min</p>
+</div>
+</div>
+<!-- Peak Times Bar Chart -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-slate-50">
+<h4 class="text-sm font-bold text-on-surface mb-6">Peak Queue Times by Hour</h4>
+<div class="space-y-4">
+<div class="space-y-1">
+<div class="flex justify-between text-[10px] font-mono text-slate-500 uppercase">
+<span>12:00 - 14:00 (Lunch)</span>
+<span class="text-primary font-bold">High</span>
+</div>
+<div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+<div class="primary-gradient h-full w-[95%]"></div>
+</div>
+</div>
+<div class="space-y-1">
+<div class="flex justify-between text-[10px] font-mono text-slate-500 uppercase">
+<span>18:00 - 20:00 (Dinner)</span>
+<span>Medium</span>
+</div>
+<div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+<div class="bg-teal-300 h-full w-[65%]"></div>
+</div>
+</div>
+<div class="space-y-1">
+<div class="flex justify-between text-[10px] font-mono text-slate-500 uppercase">
+<span>15:00 - 17:00 (Off-Peak)</span>
+<span>Low</span>
+</div>
+<div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+<div class="bg-teal-100 h-full w-[25%]"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 2B: Table Management -->
+<div class="grid grid-cols-12 gap-8 mb-12">
+<div class="col-span-7 bg-surface-container-lowest p-8 rounded-xl shadow-sm">
+<div class="flex justify-between items-start mb-10">
+<div>
+<h3 class="text-headline-sm font-headline font-bold text-on-surface">Floor Plan Intelligence</h3>
+<p class="text-sm text-slate-400">Real-time table occupancy &amp; zone efficiency</p>
+</div>
+<div class="flex gap-2">
+<span class="flex items-center gap-1.5 text-[10px] font-bold text-slate-500 bg-slate-100 px-2 py-1 rounded">
+<span class="w-2 h-2 rounded-full bg-teal-600"></span> OCCUPIED
+                        </span>
+<span class="flex items-center gap-1.5 text-[10px] font-bold text-slate-500 bg-slate-100 px-2 py-1 rounded">
+<span class="w-2 h-2 rounded-full bg-slate-200"></span> AVAILABLE
+                        </span>
+<span class="flex items-center gap-1.5 text-[10px] font-bold text-slate-500 bg-slate-100 px-2 py-1 rounded">
+<span class="w-2 h-2 rounded-full bg-error"></span> DIRTY
+                        </span>
+</div>
+</div>
+<!-- 20 Colored Tables Grid -->
+<div class="grid grid-cols-5 gap-4 aspect-[16/9]">
+<!-- Row 1: Window Zone -->
+<div class="bg-teal-600 rounded-lg flex flex-col items-center justify-center text-white shadow-inner border-t-2 border-white/20">
+<span class="text-[10px] font-mono opacity-60">W1</span>
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">table_restaurant</span>
+</div>
+<div class="bg-teal-600 rounded-lg flex flex-col items-center justify-center text-white shadow-inner border-t-2 border-white/20">
+<span class="text-[10px] font-mono opacity-60">W2</span>
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">table_restaurant</span>
+</div>
+<div class="bg-slate-100 rounded-lg flex flex-col items-center justify-center text-slate-300 border-2 border-dashed border-slate-200">
+<span class="text-[10px] font-mono">W3</span>
+<span class="material-symbols-outlined text-lg">table_restaurant</span>
+</div>
+<div class="bg-teal-600 rounded-lg flex flex-col items-center justify-center text-white shadow-inner border-t-2 border-white/20">
+<span class="text-[10px] font-mono opacity-60">W4</span>
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">table_restaurant</span>
+</div>
+<div class="bg-error rounded-lg flex flex-col items-center justify-center text-white shadow-inner border-t-2 border-white/10">
+<span class="text-[10px] font-mono opacity-60">W5</span>
+<span class="material-symbols-outlined text-lg">cleaning_services</span>
+</div>
+<!-- Row 2: Center Zone -->
+<div class="bg-teal-600 rounded-lg flex flex-col items-center justify-center text-white shadow-inner">
+<span class="text-[10px] font-mono opacity-60">C1</span>
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">table_restaurant</span>
+</div>
+<div class="bg-teal-600 rounded-lg flex flex-col items-center justify-center text-white shadow-inner">
+<span class="text-[10px] font-mono opacity-60">C2</span>
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">table_restaurant</span>
+</div>
+<div class="bg-teal-600 rounded-lg flex flex-col items-center justify-center text-white shadow-inner">
+<span class="text-[10px] font-mono opacity-60">C3</span>
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">table_restaurant</span>
+</div>
+<div class="bg-yellow-400 rounded-lg flex flex-col items-center justify-center text-yellow-900 shadow-inner">
+<span class="text-[10px] font-mono opacity-60">C4</span>
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">timer</span>
+</div>
+<div class="bg-slate-100 rounded-lg flex flex-col items-center justify-center text-slate-300">
+<span class="text-[10px] font-mono">C5</span>
+</div>
+<!-- Row 3: Patio Zone -->
+<div class="bg-teal-600 rounded-lg flex flex-col items-center justify-center text-white">
+<span class="text-[10px] font-mono opacity-60">P1</span>
+</div>
+<div class="bg-slate-100 rounded-lg flex flex-col items-center justify-center text-slate-300">
+<span class="text-[10px] font-mono">P2</span>
+</div>
+<div class="bg-slate-100 rounded-lg flex flex-col items-center justify-center text-slate-300">
+<span class="text-[10px] font-mono">P3</span>
+</div>
+<div class="bg-teal-600 rounded-lg flex flex-col items-center justify-center text-white">
+<span class="text-[10px] font-mono opacity-60">P4</span>
+</div>
+<div class="bg-teal-600 rounded-lg flex flex-col items-center justify-center text-white">
+<span class="text-[10px] font-mono opacity-60">P5</span>
+</div>
+<!-- Row 4: Large Groups -->
+<div class="col-span-2 bg-teal-600 rounded-lg flex flex-col items-center justify-center text-white">
+<span class="text-[10px] font-mono opacity-60">L1 (Group)</span>
+</div>
+<div class="bg-slate-100 rounded-lg flex flex-col items-center justify-center text-slate-300">
+<span class="text-[10px] font-mono">L2</span>
+</div>
+<div class="col-span-2 bg-error rounded-lg flex flex-col items-center justify-center text-white">
+<span class="text-[10px] font-mono opacity-60">L3 (Cleaning)</span>
+</div>
+</div>
+</div>
+<div class="col-span-5 space-y-8">
+<!-- Seating Utilization Donut -->
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-sm h-1/2">
+<h4 class="text-sm font-bold text-on-surface mb-8">Seating Utilization</h4>
+<div class="flex items-center gap-8">
+<div class="relative w-32 h-32 flex items-center justify-center">
+<svg class="w-full h-full transform -rotate-90">
+<circle cx="64" cy="64" fill="transparent" r="56" stroke="#f1f5f9" stroke-width="12"></circle>
+<circle cx="64" cy="64" fill="transparent" r="56" stroke="#005c55" stroke-dasharray="351.8" stroke-dashoffset="123" stroke-width="12"></circle>
+<circle cx="64" cy="64" fill="transparent" r="56" stroke="#00d1c1" stroke-dasharray="351.8" stroke-dashoffset="310" stroke-width="12"></circle>
+</svg>
+<div class="absolute text-center">
+<span class="block text-2xl font-bold font-headline">65%</span>
+<span class="text-[8px] uppercase tracking-tighter text-slate-400 font-bold">Occupied</span>
+</div>
+</div>
+<div class="flex-1 space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-primary"></span><span class="text-xs text-slate-600">Occupied</span></div>
+<span class="text-xs font-mono font-bold">65%</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-teal-300"></span><span class="text-xs text-slate-600">Available</span></div>
+<span class="text-xs font-mono font-bold">20%</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-error"></span><span class="text-xs text-slate-600">Reserved</span></div>
+<span class="text-xs font-mono font-bold">15%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Turnover by Zone -->
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-sm h-1/2">
+<h4 class="text-sm font-bold text-on-surface mb-6">Table Turnover by Zone (Turns/Hr)</h4>
+<div class="space-y-6">
+<div class="flex items-center gap-4">
+<span class="text-xs font-bold text-slate-500 w-16">WINDOW</span>
+<div class="flex-1 bg-slate-100 h-4 rounded-full overflow-hidden flex">
+<div class="primary-gradient w-[85%]"></div>
+</div>
+<span class="text-xs font-mono font-bold">2.4</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="text-xs font-bold text-slate-500 w-16">CENTER</span>
+<div class="flex-1 bg-slate-100 h-4 rounded-full overflow-hidden flex">
+<div class="primary-gradient w-[70%]"></div>
+</div>
+<span class="text-xs font-mono font-bold">1.9</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="text-xs font-bold text-slate-500 w-16">PATIO</span>
+<div class="flex-1 bg-slate-100 h-4 rounded-full overflow-hidden flex">
+<div class="primary-gradient w-[55%]"></div>
+</div>
+<span class="text-xs font-mono font-bold">1.4</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 2C: Staff Activity -->
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-sm">
+<div class="flex justify-between items-center mb-10">
+<div>
+<h3 class="text-headline-sm font-headline font-bold text-on-surface">Staff Productivity &amp; Allocation</h3>
+<p class="text-sm text-slate-400">Heatmap tracking and zone efficiency metrics</p>
+</div>
+<div class="flex gap-4">
+<div class="bg-surface-container px-4 py-2 rounded-lg text-center border border-slate-100">
+<p class="text-[10px] text-slate-500 font-bold uppercase tracking-widest">Kitchen-to-Table</p>
+<p class="text-lg font-headline font-bold text-teal-800">4.2m</p>
+</div>
+<div class="bg-surface-container px-4 py-2 rounded-lg text-center border border-slate-100">
+<p class="text-[10px] text-slate-500 font-bold uppercase tracking-widest">Active Staff</p>
+<p class="text-lg font-headline font-bold text-teal-800">12</p>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-12 gap-10">
+<!-- Heatmap/Activity Area -->
+<div class="col-span-8">
+<p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-4">Staff Intensity Heatmap</p>
+<div class="relative bg-slate-50 rounded-2xl overflow-hidden border border-slate-100 aspect-[21/9]">
+<!-- Background floor layout simplified -->
+<div class="absolute inset-0 grid grid-cols-4 grid-rows-2 opacity-10">
+<div class="border-r border-b border-slate-400"></div><div class="border-r border-b border-slate-400"></div><div class="border-r border-b border-slate-400"></div><div class="border-b border-slate-400"></div>
+<div class="border-r border-slate-400"></div><div class="border-r border-slate-400"></div><div class="border-r border-slate-400"></div><div></div>
+</div>
+<!-- Heat Circles -->
+<div class="absolute top-1/4 left-1/4 w-32 h-32 bg-primary/20 blur-3xl rounded-full"></div>
+<div class="absolute top-1/2 left-2/3 w-40 h-40 bg-teal-400/30 blur-3xl rounded-full"></div>
+<div class="absolute top-10 left-10 w-20 h-20 bg-primary/10 blur-2xl rounded-full"></div>
+<!-- Floating Staff Indicators -->
+<div class="absolute top-10 left-[20%] flex items-center gap-2 bg-white p-1 rounded-full shadow-sm ring-1 ring-slate-100">
+<img class="w-6 h-6 rounded-full object-cover" data-alt="Female staff avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAK2DwVtryon-LNFp1hSgqGSOGfAy-iLvl99ylryzS4VufyFSsXNnsP8N0LqsMcmaUoSrsrzDDXDIRHUgbUSnqlp7-wmTDZP6mNJ2MuxQJDYkhgyChVav-CQLtYwefK09yTmpjsoh4yoNLtIdse4eziFQ9iXd5Rza74x0BlZp4ThYRZcHO4Cul2jnyOfWG8q9eqOFH7TwGAIax7M63igeOXnkNJd2drUefnkZbDKYLYr3dT_Y8rK9MHYXO1mXibQ1B-iOF83-oJhari"/>
+<span class="text-[8px] font-bold pr-2">SARAH M.</span>
+</div>
+<div class="absolute bottom-12 right-[15%] flex items-center gap-2 bg-white p-1 rounded-full shadow-sm ring-1 ring-slate-100">
+<img class="w-6 h-6 rounded-full object-cover" data-alt="Male staff avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDAu1L2J7W-Re_DYKQ8p8T29cJwhG95DVahQ1Bpj87fdxpc5YRhb8kXt_-lvfmPHF4eqeFy4Mm2YYnDT_ocxvbEKV9JadDSmgfPOPnZOEeIeCOhLHnLPmqG57oeVZBnLtnIfbwZMQhqBHf_pbTNhpyEgF3GlHrITpaw97HZD2QlzaeLtYIcksP-V1LPNErDBOZw98YVglo5AuL-0M6FBKfss1RuZK7WFX-E172QpqVXwh-nfO1V6bPgMO8fMcfMATcSnb0SGiW7xrRy"/>
+<span class="text-[8px] font-bold pr-2">DAVID L.</span>
+</div>
+</div>
+<div class="mt-8">
+<p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-4">Shift Activity Timeline</p>
+<div class="space-y-3">
+<div class="flex items-center gap-4">
+<span class="text-[10px] font-mono text-slate-500 w-12">Zone A</span>
+<div class="flex-1 flex gap-1 h-3">
+<div class="w-[20%] bg-primary rounded-full"></div>
+<div class="w-[5%] bg-transparent"></div>
+<div class="w-[35%] bg-primary rounded-full"></div>
+<div class="w-[10%] bg-transparent"></div>
+<div class="w-[30%] bg-teal-100 rounded-full"></div>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="text-[10px] font-mono text-slate-500 w-12">Zone B</span>
+<div class="flex-1 flex gap-1 h-3">
+<div class="w-[10%] bg-teal-100 rounded-full"></div>
+<div class="w-[40%] bg-primary rounded-full"></div>
+<div class="w-[5%] bg-transparent"></div>
+<div class="w-[25%] bg-primary rounded-full"></div>
+<div class="w-[20%] bg-teal-100 rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Productivity KPI List -->
+<div class="col-span-4 bg-slate-50/50 p-6 rounded-xl border border-slate-100 h-fit">
+<h4 class="text-sm font-bold text-on-surface mb-6">Productivity Scorecard</h4>
+<div class="space-y-8">
+<div>
+<div class="flex justify-between items-end mb-2">
+<span class="text-xs text-slate-500 font-medium">Orders / Staff / Hr</span>
+<span class="text-xl font-headline font-bold text-on-surface">8.4</span>
+</div>
+<div class="w-full bg-white h-1.5 rounded-full ring-1 ring-slate-100">
+<div class="bg-primary h-full w-[84%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-end mb-2">
+<span class="text-xs text-slate-500 font-medium">Avg Idle Time</span>
+<span class="text-xl font-headline font-bold text-on-surface">11%</span>
+</div>
+<div class="w-full bg-white h-1.5 rounded-full ring-1 ring-slate-100">
+<div class="bg-teal-300 h-full w-[11%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-end mb-2">
+<span class="text-xs text-slate-500 font-medium">Zone Compliance</span>
+<span class="text-xl font-headline font-bold text-on-surface">98.2%</span>
+</div>
+<div class="w-full bg-white h-1.5 rounded-full ring-1 ring-slate-100">
+<div class="bg-primary h-full w-[98%]"></div>
+</div>
+</div>
+</div>
+<button class="w-full mt-10 py-3 rounded-xl border border-teal-600/20 text-teal-700 text-xs font-bold uppercase tracking-widest hover:bg-teal-50 transition-colors">
+                        Download Full Shift Log
+                    </button>
+</div>
+</div>
+</div>
+</main>
+</body></html>

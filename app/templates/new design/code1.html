@@ -1,0 +1,576 @@
+
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Security Center | Zaheer AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-container-highest": "#d3e4fe",
+              "surface": "#f8f9ff",
+              "tertiary": "#005c52",
+              "surface-container": "#e5eeff",
+              "primary-fixed": "#9cf2e8",
+              "on-tertiary-container": "#84ffec",
+              "surface-variant": "#d3e4fe",
+              "tertiary-container": "#00776b",
+              "inverse-surface": "#213145",
+              "on-background": "#0b1c30",
+              "on-secondary": "#ffffff",
+              "surface-bright": "#f8f9ff",
+              "primary-fixed-dim": "#80d5cb",
+              "secondary-fixed": "#d8e3fb",
+              "inverse-on-surface": "#eaf1ff",
+              "on-primary": "#ffffff",
+              "outline": "#6e7977",
+              "on-secondary-container": "#586377",
+              "error-container": "#ffdad6",
+              "on-error": "#ffffff",
+              "on-surface-variant": "#3e4947",
+              "primary-container": "#0f766e",
+              "background": "#f8f9ff",
+              "on-primary-fixed": "#00201d",
+              "on-tertiary": "#ffffff",
+              "on-primary-fixed-variant": "#00504a",
+              "on-tertiary-fixed-variant": "#005048",
+              "surface-container-low": "#eff4ff",
+              "outline-variant": "#bdc9c6",
+              "on-primary-container": "#a3faef",
+              "primary": "#005c55",
+              "on-secondary-fixed": "#111c2d",
+              "secondary": "#545f73",
+              "on-tertiary-fixed": "#00201c",
+              "surface-container-high": "#dce9ff",
+              "on-surface": "#0b1c30",
+              "secondary-fixed-dim": "#bcc7de",
+              "inverse-primary": "#80d5cb",
+              "tertiary-fixed": "#71f8e4",
+              "surface-tint": "#006a63",
+              "on-error-container": "#93000a",
+              "secondary-container": "#d5e0f8",
+              "on-secondary-fixed-variant": "#3c475a",
+              "error": "#ba1a1a",
+              "surface-container-lowest": "#ffffff",
+              "surface-dim": "#cbdbf5",
+              "tertiary-fixed-dim": "#4fdbc8"
+            },
+            fontFamily: {
+              "headline": ["Plus Jakarta Sans"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .glass-card {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(12px);
+      }
+      .custom-gradient {
+        background: linear-gradient(135deg, #005c55 0%, #0f766e 100%);
+      }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary-fixed">
+<!-- SideNavBar (Shared Component) -->
+<aside class="fixed left-0 top-0 h-screen w-[260px] border-r bg-slate-50 dark:bg-slate-900 flex flex-col py-6 px-4 z-50">
+<div class="flex items-center gap-3 px-2 mb-8">
+<div class="w-10 h-10 rounded-lg custom-gradient flex items-center justify-center text-white">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">security</span>
+</div>
+<div>
+<h1 class="text-xl font-bold text-teal-800 dark:text-teal-200 font-headline leading-tight">Zaheer AI</h1>
+<p class="text-[10px] uppercase tracking-widest text-slate-500 font-bold">Restaurant Intelligence</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:text-teal-600 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors duration-200 font-['Plus_Jakarta_Sans'] font-medium text-sm tracking-tight" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span> Overview
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:text-teal-600 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors duration-200 font-['Plus_Jakarta_Sans'] font-medium text-sm tracking-tight" href="#">
+<span class="material-symbols-outlined" data-icon="restaurant">restaurant</span> Operations
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:text-teal-600 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors duration-200 font-['Plus_Jakarta_Sans'] font-medium text-sm tracking-tight" href="#">
+<span class="material-symbols-outlined" data-icon="security_update_good">security_update_good</span> Safety &amp; Compliance
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:text-teal-600 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors duration-200 font-['Plus_Jakarta_Sans'] font-medium text-sm tracking-tight" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span> Customer Analytics
+            </a>
+<!-- Active Tab: Security -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-teal-700 dark:text-teal-400 font-semibold border-l-4 border-teal-600 bg-teal-50/50 dark:bg-teal-900/20 font-['Plus_Jakarta_Sans'] text-sm tracking-tight" href="#">
+<span class="material-symbols-outlined" data-icon="privacy_tip" style="font-variation-settings: 'FILL' 1;">privacy_tip</span> Security
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:text-teal-600 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors duration-200 font-['Plus_Jakarta_Sans'] font-medium text-sm tracking-tight" href="#">
+<span class="material-symbols-outlined" data-icon="videocam">videocam</span> Cameras &amp; Zones
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:text-teal-600 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors duration-200 font-['Plus_Jakarta_Sans'] font-medium text-sm tracking-tight" href="#">
+<span class="material-symbols-outlined" data-icon="notifications_active">notifications_active</span> Alerts Center
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:text-teal-600 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors duration-200 font-['Plus_Jakarta_Sans'] font-medium text-sm tracking-tight" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span> Reports
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:text-teal-600 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors duration-200 font-['Plus_Jakarta_Sans'] font-medium text-sm tracking-tight" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span> Settings
+            </a>
+</nav>
+<div class="mt-auto p-4 bg-teal-900 rounded-xl text-teal-50">
+<p class="text-[10px] font-bold opacity-60 uppercase mb-1">Active Branch</p>
+<p class="text-xs font-semibold leading-tight">Al Baik — Riyadh Main Branch</p>
+</div>
+</aside>
+<!-- TopNavBar (Shared Component) -->
+<header class="fixed top-0 right-0 w-[calc(100%-260px)] h-16 z-40 bg-white/70 dark:bg-slate-950/70 backdrop-blur-xl border-b border-slate-100 dark:border-slate-800 flex justify-between items-center px-8 ml-[260px]">
+<div class="flex items-center gap-6">
+<h2 class="font-headline text-lg font-bold text-on-surface">Security Pulse</h2>
+<nav class="flex gap-4">
+<a class="text-teal-700 dark:text-teal-400 font-bold border-b-2 border-teal-600 pb-1 font-['Plus_Jakarta_Sans'] text-sm" href="#">Dashboard</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-300 font-['Plus_Jakarta_Sans'] text-sm transition-all duration-300" href="#">Analytics</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center text-slate-500 hover:bg-slate-100 rounded-full">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center text-slate-500 hover:bg-slate-100 rounded-full">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden bg-slate-200 border-2 border-white shadow-sm">
+<img alt="Admin Avatar" data-alt="Admin Avatar photo of a professional man" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAt6KgGj44qn5AMjjo11FZe6Lb8gPRH_K3XQ729xU1ucfG3hjX-jNOJE_lDniaa3FwzFWL8XiFyQmfTzObKU_9WqE93ecWQPilWeAy5yg4yDn7cjxMaKIGAGy3dwf5t4Ap_eTf63U4Z2xzkc5rGs54GQTgi5-SsOFDnrZHcnsgLxcFtmOXHC12Ma4HxwVAgScXRYiCO1QW5vPGCtDNgi0bNC0gnMm39ug5v0pu8jNISJ9fIIZxCrfdlzzxAPIS3Tmjay5go6oI_MjpP"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-[260px] pt-24 pb-12 px-8 min-h-screen">
+<!-- Section 5A: Security Status -->
+<div class="grid grid-cols-12 gap-6 mb-8">
+<div class="col-span-12 lg:col-span-8">
+<div class="custom-gradient rounded-xl p-6 text-white flex items-center justify-between shadow-lg">
+<div class="flex items-center gap-5">
+<div class="w-14 h-14 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div>
+<h3 class="font-headline text-2xl font-bold tracking-tight">All Clear — No Active Threats</h3>
+<p class="text-primary-fixed opacity-90 text-sm">Real-time surveillance active across 32 zones.</p>
+</div>
+</div>
+<button class="bg-white/10 hover:bg-white/20 backdrop-blur-sm px-5 py-2.5 rounded-lg font-semibold text-sm transition-all">
+                        Run Diagnostics
+                    </button>
+</div>
+</div>
+<div class="col-span-12 lg:col-span-4 grid grid-cols-2 gap-4">
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm">
+<p class="text-[10px] font-label font-bold text-slate-500 uppercase tracking-wider mb-1">Alerts Today</p>
+<div class="flex items-baseline gap-2">
+<span class="font-headline text-2xl font-bold text-on-surface">02</span>
+<span class="text-[10px] text-primary font-bold bg-primary-fixed px-1.5 py-0.5 rounded-full">-15%</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm">
+<p class="text-[10px] font-label font-bold text-slate-500 uppercase tracking-wider mb-1">After-Hours</p>
+<div class="flex items-baseline gap-2">
+<span class="font-headline text-2xl font-bold text-on-surface">01</span>
+<span class="text-[10px] text-error font-bold bg-error-container px-1.5 py-0.5 rounded-full">New</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm">
+<p class="text-[10px] font-label font-bold text-slate-500 uppercase tracking-wider mb-1">Camera Uptime</p>
+<span class="font-headline text-2xl font-bold text-on-surface font-['IBM_Plex_Mono']">99.7%</span>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm">
+<p class="text-[10px] font-label font-bold text-slate-500 uppercase tracking-wider mb-1">Avg Response</p>
+<span class="font-headline text-2xl font-bold text-on-surface font-['IBM_Plex_Mono']">3.2m</span>
+</div>
+</div>
+</div>
+<!-- Section 5B: Camera Monitoring Grid -->
+<section class="mb-10">
+<div class="flex justify-between items-end mb-4">
+<div>
+<h3 class="font-headline text-xl font-bold text-on-surface">Live Surveillance Feed</h3>
+<p class="text-slate-500 text-sm">3x4 Multi-view matrix of primary zones</p>
+</div>
+<div class="flex gap-2">
+<button class="p-2 hover:bg-surface-container rounded-lg"><span class="material-symbols-outlined">grid_view</span></button>
+<button class="p-2 hover:bg-surface-container rounded-lg"><span class="material-symbols-outlined">view_carousel</span></button>
+<button class="p-2 hover:bg-surface-container rounded-lg text-primary"><span class="material-symbols-outlined">fullscreen</span></button>
+</div>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"><!-- Main Entrance -->
+<div class="bg-surface-container-lowest group cursor-pointer overflow-hidden rounded-xl border border-transparent hover:border-primary-fixed-dim transition-all shadow-sm">
+<div class="aspect-video bg-slate-100 flex items-center justify-center relative">
+<img alt="Main Entrance AI Feed" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuARNBRx5BXwKHBxJ4FAgJqToIMrZSocYNrwswDsh-eAfwgai1PXraW3qklGEsJRaMixXrL1JilnHE6N3dhvxfYv7odXwq8CwvM84vYM4tE0uF0odslv3vBX53_D1HBrfqvR6HxK-_CM22WkCabWvmwpWb3cI4PTYkjlgQpAF-5Pbj0lUS3lpKQUwarI2qppWDRgU7V9PXSXWRvX3KCbEidgcmnywTlBDOMIAqkQWxzqogld1sNZt4JAuMVRY8ToMbYe9SvnMeuXaCbn"/>
+<div class="absolute top-3 left-3 flex items-center gap-2 bg-black/40 backdrop-blur-md px-2 py-1 rounded-full">
+<div class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></div>
+<span class="text-[10px] text-white font-bold uppercase tracking-widest">Live</span>
+</div>
+<div class="absolute bottom-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="w-8 h-8 bg-white text-primary rounded-full shadow-lg flex items-center justify-center hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-sm">zoom_in</span>
+</button>
+</div>
+</div>
+<div class="p-3 flex justify-between items-center">
+<span class="text-xs font-bold text-on-surface">Main Entrance</span>
+<span class="text-[10px] font-['IBM_Plex_Mono'] text-slate-400">CAM-714</span>
+</div>
+</div>
+<!-- Cashier Counter 1 -->
+<div class="bg-surface-container-lowest group cursor-pointer overflow-hidden rounded-xl border border-transparent hover:border-primary-fixed-dim transition-all shadow-sm">
+<div class="aspect-video bg-slate-100 flex items-center justify-center relative">
+<img alt="Cashier Counter AI Feed" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnENxueaiWr38RuPjRhP06JNH3trMbCBRkc5A-rwqHfWc28TkByp0u0wyFSewy_8NbwGPfIIk9yrtUxPvE93-kdw3Ye213NgQXuItJbc4VGcI5a9O3SqiYAiMIX_sZC4b08IN9QdCNrRk6eGuhwml6CTJOjGqnGcxHB9c3HL_BQs-xC_oInX-VIJu_YZcA84kGOmwztd0d2TMQ1v-QIJdNZyoW3ZxKnz2O_pM8ZT_2MxdMdDrUICx0JSB0xv7CWS0pw9dgjtCbtrWK"/>
+<div class="absolute top-3 left-3 flex items-center gap-2 bg-black/40 backdrop-blur-md px-2 py-1 rounded-full">
+<div class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></div>
+<span class="text-[10px] text-white font-bold uppercase tracking-widest">Live</span>
+</div>
+<div class="absolute bottom-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="w-8 h-8 bg-white text-primary rounded-full shadow-lg flex items-center justify-center hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-sm">zoom_in</span>
+</button>
+</div>
+</div>
+<div class="p-3 flex justify-between items-center">
+<span class="text-xs font-bold text-on-surface">Cashier Counter 1</span>
+<span class="text-[10px] font-['IBM_Plex_Mono'] text-slate-400">CAM-443</span>
+</div>
+</div>
+<!-- Kitchen Prep -->
+<div class="bg-surface-container-lowest group cursor-pointer overflow-hidden rounded-xl border border-transparent hover:border-primary-fixed-dim transition-all shadow-sm">
+<div class="aspect-video bg-slate-100 flex items-center justify-center relative">
+<img alt="Kitchen Prep AI Feed" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXaQwTLFGLdktS_ADpf4FUVavR11t5bppDibMF9rcnuH4bm3fgSgG3VoHrgwdwKUAob6NEq-zhQe7JJsZ1nU80sjlal2X9PGRQxaN6YyBQP8SpDte_IOp0Sf8w2544fWoay-hJmYeGrfoaU2no-oataMshjtoMaaQZMXwnCbWKWhGsyILx44TkXS1TDi0HU1RLBCgFgG8hxdRqk5E4JYxuNWH8wJjtB3Bc1SU_iSh8Q2hgnfJyEgok_j7HjQsjSvrLudEEAnD8z7-l"/>
+<div class="absolute top-3 left-3 flex items-center gap-2 bg-black/40 backdrop-blur-md px-2 py-1 rounded-full">
+<div class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></div>
+<span class="text-[10px] text-white font-bold uppercase tracking-widest">Live</span>
+</div>
+<div class="absolute bottom-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="w-8 h-8 bg-white text-primary rounded-full shadow-lg flex items-center justify-center hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-sm">zoom_in</span>
+</button>
+</div>
+</div>
+<div class="p-3 flex justify-between items-center">
+<span class="text-xs font-bold text-on-surface">Kitchen Prep</span>
+<span class="text-[10px] font-['IBM_Plex_Mono'] text-slate-400">CAM-317</span>
+</div>
+</div>
+<!-- Cold Storage -->
+<div class="bg-surface-container-lowest group cursor-pointer overflow-hidden rounded-xl border border-transparent hover:border-primary-fixed-dim transition-all shadow-sm">
+<div class="aspect-video bg-slate-100 flex items-center justify-center relative">
+<span class="material-symbols-outlined text-slate-300 text-4xl">videocam</span>
+<div class="absolute top-3 left-3 flex items-center gap-2 bg-black/40 backdrop-blur-md px-2 py-1 rounded-full">
+<div class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></div>
+<span class="text-[10px] text-white font-bold uppercase tracking-widest">Live</span>
+</div>
+<div class="absolute bottom-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="w-8 h-8 bg-white text-primary rounded-full shadow-lg flex items-center justify-center hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-sm">zoom_in</span>
+</button>
+</div>
+</div>
+<div class="p-3 flex justify-between items-center">
+<span class="text-xs font-bold text-on-surface">Cold Storage</span>
+<span class="text-[10px] font-['IBM_Plex_Mono'] text-slate-400">CAM-578</span>
+</div>
+</div>
+<!-- Seating North -->
+<div class="bg-surface-container-lowest group cursor-pointer overflow-hidden rounded-xl border border-transparent hover:border-primary-fixed-dim transition-all shadow-sm">
+<div class="aspect-video bg-slate-100 flex items-center justify-center relative">
+<span class="material-symbols-outlined text-slate-300 text-4xl">videocam</span>
+<div class="absolute top-3 left-3 flex items-center gap-2 bg-black/40 backdrop-blur-md px-2 py-1 rounded-full">
+<div class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></div>
+<span class="text-[10px] text-white font-bold uppercase tracking-widest">Live</span>
+</div>
+<div class="absolute bottom-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="w-8 h-8 bg-white text-primary rounded-full shadow-lg flex items-center justify-center hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-sm">zoom_in</span>
+</button>
+</div>
+</div>
+<div class="p-3 flex justify-between items-center">
+<span class="text-xs font-bold text-on-surface">Seating North</span>
+<span class="text-[10px] font-['IBM_Plex_Mono'] text-slate-400">CAM-670</span>
+</div>
+</div>
+<!-- Back Exit -->
+<div class="bg-surface-container-lowest group cursor-pointer overflow-hidden rounded-xl border border-transparent hover:border-primary-fixed-dim transition-all shadow-sm">
+<div class="aspect-video bg-slate-100 flex items-center justify-center relative">
+<img alt="Back Exit AI Feed" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnKyXWJLaD9eFN0kASE77JHORTxbNKdqzkErHhGlpuOAhhATjxXPWOqKfa1f_arR2_0Zte9m6gstNUOu57zihMGY5wvza7n7uR4G1gYKFoEIzT-cVJoNdYlTKCBDxduGS9-Ku5XqLCtEuEkr_L4pUA9bin4169PvRUFu2r1e81hVKTcPTc81bLBF2MfAYyDk78i8w_-7DuZo9_LJcsSkc2zI8utmcSeTT_KtzxRvuFGxZlrOnegKXDlugUBf-wW6ZNYY5BzbqUhZpW"/>
+<div class="absolute top-3 left-3 flex items-center gap-2 bg-black/40 backdrop-blur-md px-2 py-1 rounded-full">
+<div class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></div>
+<span class="text-[10px] text-white font-bold uppercase tracking-widest">Live</span>
+</div>
+<div class="absolute bottom-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="w-8 h-8 bg-white text-primary rounded-full shadow-lg flex items-center justify-center hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-sm">zoom_in</span>
+</button>
+</div>
+</div>
+<div class="p-3 flex justify-between items-center">
+<span class="text-xs font-bold text-on-surface">Back Exit</span>
+<span class="text-[10px] font-['IBM_Plex_Mono'] text-slate-400">CAM-186</span>
+</div>
+</div>
+<!-- Drive Thru A -->
+<div class="bg-surface-container-lowest group cursor-pointer overflow-hidden rounded-xl border border-transparent hover:border-primary-fixed-dim transition-all shadow-sm">
+<div class="aspect-video bg-slate-100 flex items-center justify-center relative">
+<span class="material-symbols-outlined text-slate-300 text-4xl">videocam</span>
+<div class="absolute top-3 left-3 flex items-center gap-2 bg-black/40 backdrop-blur-md px-2 py-1 rounded-full">
+<div class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></div>
+<span class="text-[10px] text-white font-bold uppercase tracking-widest">Live</span>
+</div>
+<div class="absolute bottom-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="w-8 h-8 bg-white text-primary rounded-full shadow-lg flex items-center justify-center hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-sm">zoom_in</span>
+</button>
+</div>
+</div>
+<div class="p-3 flex justify-between items-center">
+<span class="text-xs font-bold text-on-surface">Drive Thru A</span>
+<span class="text-[10px] font-['IBM_Plex_Mono'] text-slate-400">CAM-459</span>
+</div>
+</div>
+<!-- Server Room -->
+<div class="bg-surface-container-lowest group cursor-pointer overflow-hidden rounded-xl border border-transparent hover:border-primary-fixed-dim transition-all shadow-sm">
+<div class="aspect-video bg-slate-100 flex items-center justify-center relative">
+<span class="material-symbols-outlined text-slate-300 text-4xl">videocam</span>
+<div class="absolute top-3 left-3 flex items-center gap-2 bg-black/40 backdrop-blur-md px-2 py-1 rounded-full">
+<div class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></div>
+<span class="text-[10px] text-white font-bold uppercase tracking-widest">Live</span>
+</div>
+<div class="absolute bottom-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="w-8 h-8 bg-white text-primary rounded-full shadow-lg flex items-center justify-center hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-sm">zoom_in</span>
+</button>
+</div>
+</div>
+<div class="p-3 flex justify-between items-center">
+<span class="text-xs font-bold text-on-surface">Server Room</span>
+<span class="text-[10px] font-['IBM_Plex_Mono'] text-slate-400">CAM-918</span>
+</div>
+</div>
+<!-- Loading Dock -->
+<div class="bg-surface-container-lowest group cursor-pointer overflow-hidden rounded-xl border border-transparent hover:border-primary-fixed-dim transition-all shadow-sm">
+<div class="aspect-video bg-slate-100 flex items-center justify-center relative">
+<span class="material-symbols-outlined text-slate-300 text-4xl">videocam</span>
+<div class="absolute top-3 left-3 flex items-center gap-2 bg-black/40 backdrop-blur-md px-2 py-1 rounded-full">
+<div class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></div>
+<span class="text-[10px] text-white font-bold uppercase tracking-widest">Live</span>
+</div>
+<div class="absolute bottom-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="w-8 h-8 bg-white text-primary rounded-full shadow-lg flex items-center justify-center hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-sm">zoom_in</span>
+</button>
+</div>
+</div>
+<div class="p-3 flex justify-between items-center">
+<span class="text-xs font-bold text-on-surface">Loading Dock</span>
+<span class="text-[10px] font-['IBM_Plex_Mono'] text-slate-400">CAM-959</span>
+</div>
+</div>
+<!-- Cashier Counter 2 -->
+<div class="bg-surface-container-lowest group cursor-pointer overflow-hidden rounded-xl border border-transparent hover:border-primary-fixed-dim transition-all shadow-sm">
+<div class="aspect-video bg-slate-100 flex items-center justify-center relative">
+<span class="material-symbols-outlined text-slate-300 text-4xl">videocam</span>
+<div class="absolute top-3 left-3 flex items-center gap-2 bg-black/40 backdrop-blur-md px-2 py-1 rounded-full">
+<div class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></div>
+<span class="text-[10px] text-white font-bold uppercase tracking-widest">Live</span>
+</div>
+<div class="absolute bottom-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="w-8 h-8 bg-white text-primary rounded-full shadow-lg flex items-center justify-center hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-sm">zoom_in</span>
+</button>
+</div>
+</div>
+<div class="p-3 flex justify-between items-center">
+<span class="text-xs font-bold text-on-surface">Cashier Counter 2</span>
+<span class="text-[10px] font-['IBM_Plex_Mono'] text-slate-400">CAM-522</span>
+</div>
+</div>
+<!-- Staff Lounge -->
+<div class="bg-surface-container-lowest group cursor-pointer overflow-hidden rounded-xl border border-transparent hover:border-primary-fixed-dim transition-all shadow-sm">
+<div class="aspect-video bg-slate-100 flex items-center justify-center relative">
+<span class="material-symbols-outlined text-slate-300 text-4xl">videocam</span>
+<div class="absolute top-3 left-3 flex items-center gap-2 bg-black/40 backdrop-blur-md px-2 py-1 rounded-full">
+<div class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></div>
+<span class="text-[10px] text-white font-bold uppercase tracking-widest">Live</span>
+</div>
+<div class="absolute bottom-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="w-8 h-8 bg-white text-primary rounded-full shadow-lg flex items-center justify-center hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-sm">zoom_in</span>
+</button>
+</div>
+</div>
+<div class="p-3 flex justify-between items-center">
+<span class="text-xs font-bold text-on-surface">Staff Lounge</span>
+<span class="text-[10px] font-['IBM_Plex_Mono'] text-slate-400">CAM-260</span>
+</div>
+</div>
+<!-- VIP Area -->
+<div class="bg-surface-container-lowest group cursor-pointer overflow-hidden rounded-xl border border-transparent hover:border-primary-fixed-dim transition-all shadow-sm">
+<div class="aspect-video bg-slate-100 flex items-center justify-center relative">
+<span class="material-symbols-outlined text-slate-300 text-4xl">videocam</span>
+<div class="absolute top-3 left-3 flex items-center gap-2 bg-black/40 backdrop-blur-md px-2 py-1 rounded-full">
+<div class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></div>
+<span class="text-[10px] text-white font-bold uppercase tracking-widest">Live</span>
+</div>
+<div class="absolute bottom-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="w-8 h-8 bg-white text-primary rounded-full shadow-lg flex items-center justify-center hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-sm">zoom_in</span>
+</button>
+</div>
+</div>
+<div class="p-3 flex justify-between items-center">
+<span class="text-xs font-bold text-on-surface">VIP Area</span>
+<span class="text-[10px] font-['IBM_Plex_Mono'] text-slate-400">CAM-844</span>
+</div>
+</div></div>
+</section>
+<!-- Asymmetric Layout for Log and Access Control -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Section 5C: Intrusion & After-Hours Log -->
+<div class="col-span-12 lg:col-span-8 bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden border border-outline-variant/10">
+<div class="p-5 border-b border-surface">
+<h3 class="font-headline text-lg font-bold text-on-surface">Intrusion &amp; After-Hours Log</h3>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-surface-container-low text-[10px] font-label font-bold text-slate-500 uppercase tracking-widest">
+<th class="px-6 py-4">Date/Time</th>
+<th class="px-6 py-4">Event Type</th>
+<th class="px-6 py-4">Zone</th>
+<th class="px-6 py-4">Camera</th>
+<th class="px-6 py-4">Action Taken</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface">
+<tr class="hover:bg-surface-container-low transition-colors text-sm">
+<td class="px-6 py-4 font-['IBM_Plex_Mono'] text-xs">2023-10-24 23:14</td>
+<td class="px-6 py-4 font-bold text-error">Unscheduled Motion</td>
+<td class="px-6 py-4">Back Alley</td>
+<td class="px-6 py-4">CAM-08</td>
+<td class="px-6 py-4">
+<span class="bg-primary-fixed text-on-primary-fixed px-2 py-1 rounded-full text-[10px] font-bold">Alert Dispatched</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors text-sm">
+<td class="px-6 py-4 font-['IBM_Plex_Mono'] text-xs">2023-10-24 21:05</td>
+<td class="px-6 py-4 font-bold text-on-surface">Auth. Late Exit</td>
+<td class="px-6 py-4">Main Floor</td>
+<td class="px-6 py-4">CAM-01</td>
+<td class="px-6 py-4">
+<span class="bg-slate-100 text-slate-500 px-2 py-1 rounded-full text-[10px] font-bold">Logged Only</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors text-sm">
+<td class="px-6 py-4 font-['IBM_Plex_Mono'] text-xs">2023-10-24 04:30</td>
+<td class="px-6 py-4 font-bold text-error">Zone Intrusion</td>
+<td class="px-6 py-4">Loading Dock</td>
+<td class="px-6 py-4">CAM-12</td>
+<td class="px-6 py-4">
+<span class="bg-primary-fixed text-on-primary-fixed px-2 py-1 rounded-full text-[10px] font-bold">Police Notified</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Section 5D: Access Control -->
+<div class="col-span-12 lg:col-span-4 space-y-6">
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-6 border border-outline-variant/10">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline text-lg font-bold text-on-surface">Access Control</h3>
+<span class="material-symbols-outlined text-primary">lock_open</span>
+</div>
+<div class="space-y-4">
+<div class="flex items-center justify-between p-3 rounded-lg bg-surface-container-low group hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-400" style="font-variation-settings: 'FILL' 1;">kitchen</span>
+<div>
+<p class="text-xs font-bold text-on-surface leading-none">Kitchen Cold Storage</p>
+<p class="text-[10px] text-slate-500 mt-1">Restricted Area</p>
+</div>
+</div>
+<span class="text-[10px] font-bold text-primary bg-primary-fixed px-2 py-1 rounded uppercase tracking-tighter">Locked</span>
+</div>
+<div class="flex items-center justify-between p-3 rounded-lg bg-surface-container-low group hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-400" style="font-variation-settings: 'FILL' 1;">payments</span>
+<div>
+<p class="text-xs font-bold text-on-surface leading-none">Cash Room</p>
+<p class="text-[10px] text-slate-500 mt-1">High Security</p>
+</div>
+</div>
+<span class="text-[10px] font-bold text-primary bg-primary-fixed px-2 py-1 rounded uppercase tracking-tighter">Locked</span>
+</div>
+<div class="flex items-center justify-between p-3 rounded-lg bg-surface-container-low group hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-400" style="font-variation-settings: 'FILL' 1;">dns</span>
+<div>
+<p class="text-xs font-bold text-on-surface leading-none">Server Room</p>
+<p class="text-[10px] text-slate-500 mt-1">IT Infrastructure</p>
+</div>
+</div>
+<span class="text-[10px] font-bold text-primary bg-primary-fixed px-2 py-1 rounded uppercase tracking-tighter">Locked</span>
+</div>
+</div>
+<div class="mt-8 pt-6 border-t border-surface">
+<div class="flex justify-between items-end">
+<div>
+<p class="text-2xl font-headline font-bold text-on-surface">42</p>
+<p class="text-[10px] font-label font-bold text-slate-500 uppercase tracking-widest">Access Events Today</p>
+</div>
+<button class="text-xs font-bold text-primary hover:underline">View History</button>
+</div>
+<div class="w-full bg-slate-100 h-1.5 rounded-full mt-3 overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 75%"></div>
+</div>
+</div>
+</div>
+<!-- Auxiliary Monitoring Card -->
+<div class="bg-surface-container rounded-xl p-5 relative overflow-hidden group">
+<div class="relative z-10">
+<h4 class="font-headline font-bold text-on-surface text-sm mb-1">Network Stability</h4>
+<div class="flex items-center gap-2 mb-4">
+<span class="text-xs font-['IBM_Plex_Mono'] text-primary font-bold">Operational</span>
+<div class="w-1.5 h-1.5 rounded-full bg-primary"></div>
+</div>
+<div class="flex gap-1 h-8 items-end">
+<div class="w-full bg-primary/20 rounded-t h-[60%]"></div>
+<div class="w-full bg-primary/20 rounded-t h-[80%]"></div>
+<div class="w-full bg-primary/20 rounded-t h-[70%]"></div>
+<div class="w-full bg-primary/20 rounded-t h-[90%]"></div>
+<div class="w-full bg-primary/20 rounded-t h-[85%]"></div>
+<div class="w-full bg-primary/40 rounded-t h-[95%]"></div>
+<div class="w-full bg-primary/20 rounded-t h-[75%]"></div>
+<div class="w-full bg-primary/30 rounded-t h-[80%]"></div>
+</div>
+</div>
+<span class="material-symbols-outlined absolute -right-4 -bottom-4 text-7xl text-primary/5 transition-transform group-hover:scale-110">sensors</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Security Console -->
+<div class="fixed bottom-8 right-8 flex flex-col gap-3">
+<button class="w-14 h-14 custom-gradient text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-105 transition-transform group">
+<span class="material-symbols-outlined text-2xl group-hover:rotate-12 transition-transform" style="font-variation-settings: 'FILL' 1;">emergency_home</span>
+</button>
+</div>
+</body></html>

@@ -1,0 +1,358 @@
+{% extends "base.html" %}
+
+{% block title %}Customer Analytics{% endblock %}
+
+{% block page_heading %}Analytics{% endblock %}
+
+{% block content %}
+
+<!-- Section 4A: Footfall Analytics -->
+<div class="grid grid-cols-12 gap-6 mb-8">
+<div class="col-span-12">
+<div class="flex items-end justify-between mb-4">
+<div>
+<h2 class="font-headline text-2xl font-bold tracking-tight text-on-surface">Footfall Analytics</h2>
+<p class="text-sm text-secondary font-medium">Monitoring guest volume and distribution patterns</p>
+</div>
+<div class="flex gap-2">
+<button class="px-4 py-2 bg-surface-container-lowest rounded-lg border border-outline-variant/20 text-xs font-semibold shadow-sm">Export Data</button>
+<button class="px-4 py-2 bg-primary text-white rounded-lg text-xs font-semibold shadow-sm hover:opacity-90 transition-all">Live Feed</button>
+</div>
+</div>
+</div>
+<!-- KPI Cards -->
+<div class="col-span-12 lg:col-span-3 space-y-4">
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/10 shadow-sm">
+<p class="text-xs font-bold text-secondary uppercase tracking-wider mb-1">Today</p>
+<div class="flex items-baseline gap-2">
+<h3 class="text-3xl font-mono font-bold text-primary">1,247</h3>
+<span class="text-xs font-bold text-primary flex items-center"><span class="material-symbols-outlined text-xs">arrow_drop_up</span>8%</span>
+</div>
+<p class="text-[10px] text-slate-400 mt-2 italic">Updated 2m ago</p>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/10 shadow-sm">
+<p class="text-xs font-bold text-secondary uppercase tracking-wider mb-1">This Week</p>
+<div class="flex items-baseline gap-2">
+<h3 class="text-3xl font-mono font-bold text-on-surface">8,432</h3>
+<span class="text-xs font-bold text-error flex items-center"><span class="material-symbols-outlined text-xs">arrow_drop_down</span>3%</span>
+</div>
+<p class="text-[10px] text-slate-400 mt-2 italic">Projected: 10.2k</p>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/10 shadow-sm">
+<p class="text-xs font-bold text-secondary uppercase tracking-wider mb-1">Avg Daily</p>
+<div class="flex items-baseline gap-2">
+<h3 class="text-3xl font-mono font-bold text-on-surface">1,205</h3>
+<span class="text-xs font-bold text-slate-400 flex items-center">—</span>
+</div>
+<p class="text-[10px] text-slate-400 mt-2 italic">Based on 30d rolling</p>
+</div>
+</div>
+<!-- Area Chart: Last 7 Days -->
+<div class="col-span-12 lg:col-span-6 bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/10 shadow-sm">
+<div class="flex justify-between items-center mb-8">
+<h4 class="font-headline font-bold text-sm">Last 7 Days Footfall</h4>
+<div class="flex gap-4">
+<div class="flex items-center gap-1.5"><div class="w-2 h-2 rounded-full bg-primary"></div><span class="text-[10px] font-bold text-secondary uppercase">Actual</span></div>
+<div class="flex items-center gap-1.5"><div class="w-2 h-2 rounded-full bg-surface-container"></div><span class="text-[10px] font-bold text-secondary uppercase">Baseline</span></div>
+</div>
+</div>
+<div class="relative h-48 flex items-end gap-2 group">
+<!-- Faux Area Chart Visualization -->
+<svg class="absolute inset-0 w-full h-full" preserveaspectratio="none" viewbox="0 0 400 100">
+<path d="M0,100 L0,60 L57,75 L114,40 L171,85 L228,30 L285,50 L342,20 L400,35 L400,100 Z" fill="url(#grad1)" opacity="0.2"></path>
+<path d="M0,60 L57,75 L114,40 L171,85 L228,30 L285,50 L342,20 L400,35" fill="none" stroke="#005c55" stroke-width="2"></path>
+<defs>
+<lineargradient id="grad1" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" style="stop-color:#005c55;stop-opacity:1"></stop>
+<stop offset="100%" style="stop-color:#005c55;stop-opacity:0"></stop>
+</lineargradient>
+</defs>
+</svg>
+<!-- X-Axis Labels -->
+<div class="absolute bottom-[-24px] w-full flex justify-between text-[10px] font-bold text-slate-400 uppercase">
+<span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+</div>
+</div>
+</div>
+<!-- Bar Chart: Hourly -->
+<div class="col-span-12 lg:col-span-3 bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/10 shadow-sm">
+<h4 class="font-headline font-bold text-sm mb-6">Hourly Distribution</h4>
+<div class="flex items-end justify-between h-40 gap-1 px-1">
+<div class="w-full bg-slate-100 rounded-t-sm h-[20%]"></div>
+<div class="w-full bg-slate-100 rounded-t-sm h-[15%]"></div>
+<div class="w-full bg-slate-100 rounded-t-sm h-[30%]"></div>
+<div class="w-full bg-slate-200 rounded-t-sm h-[55%]"></div>
+<div class="w-full bg-primary-fixed rounded-t-sm h-[85%]"></div>
+<div class="w-full bg-primary-container rounded-t-sm h-[100%]"></div>
+<div class="w-full bg-primary-fixed rounded-t-sm h-[70%]"></div>
+<div class="w-full bg-slate-200 rounded-t-sm h-[40%]"></div>
+<div class="w-full bg-slate-100 rounded-t-sm h-[25%]"></div>
+</div>
+<div class="flex justify-between mt-3 text-[9px] font-bold text-slate-400">
+<span>11:00</span><span>15:00</span><span>19:00</span><span>23:00</span>
+</div>
+</div>
+</div>
+<!-- Section 4B: Customer Flow & Dwell -->
+<div class="grid grid-cols-12 gap-6 mb-8">
+<div class="col-span-12 lg:col-span-8 bg-surface-container-lowest p-8 rounded-xl border border-outline-variant/10 shadow-sm">
+<div class="flex justify-between items-start mb-10">
+<div>
+<h4 class="font-headline font-bold text-sm mb-1 uppercase tracking-wider text-slate-500">Service Funnel Performance</h4>
+<p class="text-xs text-slate-400">Real-time bottleneck detection via CCTV tracking</p>
+</div>
+<div class="px-3 py-1 bg-primary/10 rounded-full text-[10px] font-bold text-primary">Live Efficiency: 92%</div>
+</div>
+<div class="flex items-center gap-2">
+<!-- Funnel Step -->
+<div class="flex-1 text-center">
+<div class="h-20 bg-primary-container flex items-center justify-center rounded-l-lg mb-2 relative group overflow-hidden">
+<span class="text-white font-mono text-lg z-10">1.2k</span>
+<div class="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+<p class="text-[10px] font-bold text-secondary uppercase">Entry</p>
+</div>
+<div class="w-4 h-[1px] bg-slate-200 mb-6"></div>
+<!-- Funnel Step -->
+<div class="flex-1 text-center">
+<div class="h-20 bg-primary flex items-center justify-center mb-2 relative">
+<span class="text-white font-mono text-lg">942</span>
+</div>
+<p class="text-[10px] font-bold text-secondary uppercase">Queue</p>
+</div>
+<div class="w-4 h-[1px] bg-slate-200 mb-6"></div>
+<!-- Funnel Step -->
+<div class="flex-1 text-center">
+<div class="h-20 bg-primary-fixed-dim flex items-center justify-center mb-2 relative">
+<span class="text-on-primary-fixed font-mono text-lg">812</span>
+</div>
+<p class="text-[10px] font-bold text-secondary uppercase">Seated</p>
+</div>
+<div class="w-4 h-[1px] bg-slate-200 mb-6"></div>
+<!-- Funnel Step -->
+<div class="flex-1 text-center">
+<div class="h-20 bg-secondary-fixed flex items-center justify-center mb-2 relative">
+<span class="text-on-secondary-fixed font-mono text-lg">780</span>
+</div>
+<p class="text-[10px] font-bold text-secondary uppercase">Ordered</p>
+</div>
+<div class="w-4 h-[1px] bg-slate-200 mb-6"></div>
+<!-- Funnel Step -->
+<div class="flex-1 text-center">
+<div class="h-20 bg-surface-container flex items-center justify-center mb-2 relative">
+<span class="text-primary font-mono text-lg">775</span>
+</div>
+<p class="text-[10px] font-bold text-secondary uppercase">Served</p>
+</div>
+<div class="w-4 h-[1px] bg-slate-200 mb-6"></div>
+<!-- Funnel Step -->
+<div class="flex-1 text-center">
+<div class="h-20 border-2 border-dashed border-slate-200 flex items-center justify-center rounded-r-lg mb-2 relative">
+<span class="text-slate-400 font-mono text-lg">762</span>
+</div>
+<p class="text-[10px] font-bold text-secondary uppercase">Exit</p>
+</div>
+</div>
+</div>
+<div class="col-span-12 lg:col-span-4 bg-surface-container-lowest p-8 rounded-xl border border-outline-variant/10 shadow-sm">
+<h4 class="font-headline font-bold text-sm mb-6 uppercase tracking-wider text-slate-500">Avg Dwell Time by Zone</h4>
+<div class="space-y-6">
+<div>
+<div class="flex justify-between text-[11px] mb-2 font-bold uppercase text-slate-600">
+<span>Dining Area</span>
+<span class="font-mono text-primary">34m</span>
+</div>
+<div class="h-2 bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[85%] rounded-full"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-[11px] mb-2 font-bold uppercase text-slate-600">
+<span>Waiting Lounge</span>
+<span class="font-mono text-primary">8m</span>
+</div>
+<div class="h-2 bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[25%] rounded-full"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-[11px] mb-2 font-bold uppercase text-slate-600">
+<span>Order Counter</span>
+<span class="font-mono text-primary">4m</span>
+</div>
+<div class="h-2 bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[15%] rounded-full"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-[11px] mb-2 font-bold uppercase text-slate-600">
+<span>Restrooms</span>
+<span class="font-mono text-primary">6m</span>
+</div>
+<div class="h-2 bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-primary-fixed w-[20%] rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 4C: Peak Hour Heatmap -->
+<div class="grid grid-cols-12 gap-6 mb-8">
+<div class="col-span-12 bg-surface-container-lowest p-8 rounded-xl border border-outline-variant/10 shadow-sm">
+<div class="flex justify-between items-center mb-8">
+<div>
+<h4 class="font-headline font-bold text-sm mb-1 uppercase tracking-wider text-slate-500">Peak Hour Heatmap</h4>
+<p class="text-xs text-slate-400">Weekly occupancy density by hour</p>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2">
+<span class="text-[10px] font-bold text-slate-400 uppercase">Low</span>
+<div class="flex gap-1">
+<div class="w-4 h-4 rounded bg-teal-50"></div>
+<div class="w-4 h-4 rounded bg-teal-200"></div>
+<div class="w-4 h-4 rounded bg-teal-500"></div>
+<div class="w-4 h-4 rounded bg-amber-500"></div>
+<div class="w-4 h-4 rounded bg-error"></div>
+</div>
+<span class="text-[10px] font-bold text-slate-400 uppercase">High</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-[auto_1fr] gap-4">
+<!-- Day Labels -->
+<div class="grid grid-rows-7 gap-2 pt-6">
+<div class="text-[10px] font-bold text-slate-500 h-6 flex items-center">MON</div>
+<div class="text-[10px] font-bold text-slate-500 h-6 flex items-center">TUE</div>
+<div class="text-[10px] font-bold text-slate-500 h-6 flex items-center">WED</div>
+<div class="text-[10px] font-bold text-slate-500 h-6 flex items-center">THU</div>
+<div class="text-[10px] font-bold text-slate-500 h-6 flex items-center">FRI</div>
+<div class="text-[10px] font-bold text-slate-500 h-6 flex items-center">SAT</div>
+<div class="text-[10px] font-bold text-slate-500 h-6 flex items-center">SUN</div>
+</div>
+<!-- Heatmap Grid -->
+<div class="flex flex-col gap-2">
+<!-- Hour Labels -->
+<div class="flex justify-between px-2 mb-2">
+<span class="text-[9px] font-bold text-slate-400">08:00</span>
+<span class="text-[9px] font-bold text-slate-400">12:00</span>
+<span class="text-[9px] font-bold text-slate-400">16:00</span>
+<span class="text-[9px] font-bold text-slate-400">20:00</span>
+<span class="text-[9px] font-bold text-slate-400">00:00</span>
+</div>
+<!-- Grid Rows -->
+<div class="grid grid-cols-24 gap-1">
+<!-- Generation of a simulated 24h x 7d grid -->
+<!-- Monday row -->
+<div class="h-6 rounded-sm bg-teal-50"></div><div class="h-6 rounded-sm bg-teal-50"></div><div class="h-6 rounded-sm bg-teal-100"></div><div class="h-6 rounded-sm bg-teal-200"></div><div class="h-6 rounded-sm bg-teal-500"></div><div class="h-6 rounded-sm bg-amber-500"></div><div class="h-6 rounded-sm bg-teal-500"></div><div class="h-6 rounded-sm bg-teal-200"></div><div class="h-6 rounded-sm bg-teal-100"></div><div class="h-6 rounded-sm bg-teal-200"></div><div class="h-6 rounded-sm bg-teal-500"></div><div class="h-6 rounded-sm bg-teal-500"></div><div class="h-6 rounded-sm bg-teal-500"></div><div class="h-6 rounded-sm bg-teal-200"></div><div class="h-6 rounded-sm bg-teal-100"></div><div class="h-6 rounded-sm bg-teal-100"></div><div class="h-6 rounded-sm bg-teal-500"></div><div class="h-6 rounded-sm bg-amber-500"></div><div class="h-6 rounded-sm bg-error"></div><div class="h-6 rounded-sm bg-error"></div><div class="h-6 rounded-sm bg-amber-500"></div><div class="h-6 rounded-sm bg-teal-500"></div><div class="h-6 rounded-sm bg-teal-200"></div><div class="h-6 rounded-sm bg-teal-50"></div>
+<!-- Tuesday -->
+<div class="h-6 rounded-sm bg-teal-50"></div><div class="h-6 rounded-sm bg-teal-50"></div><div class="h-6 rounded-sm bg-teal-50"></div><div class="h-6 rounded-sm bg-teal-100"></div><div class="h-6 rounded-sm bg-teal-200"></div><div class="h-6 rounded-sm bg-teal-500"></div><div class="h-6 rounded-sm bg-teal-200"></div><div class="h-6 rounded-sm bg-teal-100"></div><div class="h-6 rounded-sm bg-teal-100"></div><div class="h-6 rounded-sm bg-teal-100"></div><div class="h-6 rounded-sm bg-teal-200"></div><div class="h-6 rounded-sm bg-teal-500"></div><div class="h-6 rounded-sm bg-teal-200"></div><div class="h-6 rounded-sm bg-teal-100"></div><div class="h-6 rounded-sm bg-teal-50"></div><div class="h-6 rounded-sm bg-teal-100"></div><div class="h-6 rounded-sm bg-teal-200"></div><div class="h-6 rounded-sm bg-teal-500"></div><div class="h-6 rounded-sm bg-amber-500"></div><div class="h-6 rounded-sm bg-error"></div><div class="h-6 rounded-sm bg-amber-500"></div><div class="h-6 rounded-sm bg-teal-200"></div><div class="h-6 rounded-sm bg-teal-100"></div><div class="h-6 rounded-sm bg-teal-50"></div>
+<!-- Friday (Peak example) -->
+<div class="h-6 rounded-sm bg-teal-100"></div><div class="h-6 rounded-sm bg-teal-100"></div><div class="h-6 rounded-sm bg-teal-200"></div><div class="h-6 rounded-sm bg-teal-500"></div><div class="h-6 rounded-sm bg-amber-500"></div><div class="h-6 rounded-sm bg-error"></div><div class="h-6 rounded-sm bg-error"></div><div class="h-6 rounded-sm bg-amber-500"></div><div class="h-6 rounded-sm bg-teal-500"></div><div class="h-6 rounded-sm bg-teal-500"></div><div class="h-6 rounded-sm bg-amber-500"></div><div class="h-6 rounded-sm bg-error"></div><div class="h-6 rounded-sm bg-error"></div><div class="h-6 rounded-sm bg-error"></div><div class="h-6 rounded-sm bg-error"></div><div class="h-6 rounded-sm bg-amber-500"></div><div class="h-6 rounded-sm bg-amber-500"></div><div class="h-6 rounded-sm bg-error"></div><div class="h-6 rounded-sm bg-error"></div><div class="h-6 rounded-sm bg-error"></div><div class="h-6 rounded-sm bg-amber-500"></div><div class="h-6 rounded-sm bg-teal-500"></div><div class="h-6 rounded-sm bg-teal-200"></div><div class="h-6 rounded-sm bg-teal-100"></div>
+<!-- Sat (All cells same for brevity illustration) -->
+<div class="col-span-24 grid grid-cols-24 gap-1">
+<div class="h-6 rounded-sm bg-error"></div><div class="h-6 rounded-sm bg-error"></div><div class="h-6 rounded-sm bg-error"></div><div class="h-6 rounded-sm bg-amber-500"></div><div class="h-6 rounded-sm bg-teal-500"></div><div class="h-6 rounded-sm bg-teal-500"></div><div class="h-6 rounded-sm bg-amber-500"></div><div class="h-6 rounded-sm bg-error"></div><div class="h-6 rounded-sm bg-error"></div><div class="h-6 rounded-sm bg-error"></div><div class="h-6 rounded-sm bg-error"></div><div class="h-6 rounded-sm bg-error"></div><div class="h-6 rounded-sm bg-error"></div><div class="h-6 rounded-sm bg-error"></div><div class="h-6 rounded-sm bg-error"></div><div class="h-6 rounded-sm bg-error"></div><div class="h-6 rounded-sm bg-error"></div><div class="h-6 rounded-sm bg-error"></div><div class="h-6 rounded-sm bg-error"></div><div class="h-6 rounded-sm bg-error"></div><div class="h-6 rounded-sm bg-error"></div><div class="h-6 rounded-sm bg-error"></div><div class="h-6 rounded-sm bg-error"></div><div class="h-6 rounded-sm bg-amber-500"></div>
+</div>
+<!-- ... Rest of week follows pattern -->
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 4D: Demographics (Estimated) -->
+<div class="grid grid-cols-12 gap-6">
+<div class="col-span-12">
+<div class="flex items-center gap-2 mb-6">
+<h4 class="font-headline font-bold text-lg text-on-surface">Audience Demographics</h4>
+<span class="px-2 py-0.5 bg-secondary-container text-[9px] font-bold text-secondary-fixed-dim rounded uppercase tracking-tighter">AI Estimated</span>
+</div>
+</div>
+<!-- Age Group Donut -->
+<div class="col-span-12 lg:col-span-4 bg-surface-container-lowest p-8 rounded-xl border border-outline-variant/10 shadow-sm flex flex-col items-center">
+<h5 class="w-full text-left font-headline font-bold text-sm mb-8 uppercase tracking-wider text-slate-500">Age Distribution</h5>
+<div class="relative w-40 h-40 mb-8">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 36 36">
+<circle cx="18" cy="18" fill="none" r="16" stroke="#e5eeff" stroke-width="4"></circle>
+<circle cx="18" cy="18" fill="none" r="16" stroke="#005c55" stroke-dasharray="45, 100" stroke-width="4"></circle>
+<circle cx="18" cy="18" fill="none" r="16" stroke="#0f766e" stroke-dasharray="25, 100" stroke-dashoffset="-45" stroke-width="4"></circle>
+<circle cx="18" cy="18" fill="none" r="16" stroke="#bcc7de" stroke-dasharray="30, 100" stroke-dashoffset="-70" stroke-width="4"></circle>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="text-xl font-mono font-bold">18-35</span>
+</div>
+</div>
+<div class="w-full space-y-2">
+<div class="flex justify-between items-center"><div class="flex items-center gap-2 text-[10px] font-bold text-slate-500 uppercase"><div class="w-2 h-2 rounded-full bg-primary"></div> Gen Z / Millennial</div><span class="font-mono text-xs">45%</span></div>
+<div class="flex justify-between items-center"><div class="flex items-center gap-2 text-[10px] font-bold text-slate-500 uppercase"><div class="w-2 h-2 rounded-full bg-primary-container"></div> Gen X</div><span class="font-mono text-xs">25%</span></div>
+<div class="flex justify-between items-center"><div class="flex items-center gap-2 text-[10px] font-bold text-slate-500 uppercase"><div class="w-2 h-2 rounded-full bg-secondary-fixed-dim"></div> Others</div><span class="font-mono text-xs">30%</span></div>
+</div>
+</div>
+<!-- Gender & Group Size -->
+<div class="col-span-12 lg:col-span-8 bg-surface-container-lowest p-8 rounded-xl border border-outline-variant/10 shadow-sm">
+<div class="grid grid-cols-2 gap-12">
+<!-- Gender Split -->
+<div>
+<h5 class="font-headline font-bold text-sm mb-10 uppercase tracking-wider text-slate-500">Gender Identity</h5>
+<div class="flex flex-col gap-6">
+<div>
+<div class="flex justify-between text-[11px] font-bold mb-2 uppercase text-slate-600">
+<span>Male</span>
+<span>55%</span>
+</div>
+<div class="h-3 bg-slate-100 rounded-full">
+<div class="h-full bg-primary w-[55%] rounded-full"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-[11px] font-bold mb-2 uppercase text-slate-600">
+<span>Female</span>
+<span>42%</span>
+</div>
+<div class="h-3 bg-slate-100 rounded-full">
+<div class="h-full bg-primary-fixed-dim w-[42%] rounded-full"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-[11px] font-bold mb-2 uppercase text-slate-600">
+<span>Undetermined</span>
+<span>3%</span>
+</div>
+<div class="h-3 bg-slate-100 rounded-full">
+<div class="h-full bg-slate-300 w-[3%] rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Group Size -->
+<div>
+<h5 class="font-headline font-bold text-sm mb-10 uppercase tracking-wider text-slate-500">Group Composition</h5>
+<div class="flex items-end h-32 gap-3 justify-between">
+<div class="flex-1 flex flex-col items-center gap-2">
+<span class="text-[10px] font-mono font-bold">12%</span>
+<div class="w-full bg-surface-container-high rounded-t-lg h-[25%]"></div>
+<span class="text-[9px] font-bold text-slate-400 uppercase">Solo</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2">
+<span class="text-[10px] font-mono font-bold text-primary">48%</span>
+<div class="w-full bg-primary rounded-t-lg h-[85%]"></div>
+<span class="text-[9px] font-bold text-slate-400 uppercase">Couple</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2">
+<span class="text-[10px] font-mono font-bold">32%</span>
+<div class="w-full bg-primary-container rounded-t-lg h-[65%]"></div>
+<span class="text-[9px] font-bold text-slate-400 uppercase">Family</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2">
+<span class="text-[10px] font-mono font-bold">8%</span>
+<div class="w-full bg-slate-300 rounded-t-lg h-[15%]"></div>
+<span class="text-[9px] font-bold text-slate-400 uppercase">Large</span>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-12 pt-6 border-t border-slate-100">
+<p class="text-[10px] text-slate-400 font-medium italic">Demographics are AI-estimated and approximate based on visual detection features (clothing style, physique, facial proportions). Accuracy varies based on lighting and camera angle.</p>
+</div>
+</div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(for pid:*)",
+      "Bash(do taskkill:*)",
+      "Bash(done)"
+    ]
+  }
+}

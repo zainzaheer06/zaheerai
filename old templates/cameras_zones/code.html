@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cameras &amp; Zones | Zaheer AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-container-highest": "#d3e4fe",
+                        "surface": "#f8f9ff",
+                        "tertiary": "#005c52",
+                        "surface-container": "#e5eeff",
+                        "primary-fixed": "#9cf2e8",
+                        "on-tertiary-container": "#84ffec",
+                        "surface-variant": "#d3e4fe",
+                        "tertiary-container": "#00776b",
+                        "inverse-surface": "#213145",
+                        "on-background": "#0b1c30",
+                        "on-secondary": "#ffffff",
+                        "surface-bright": "#f8f9ff",
+                        "primary-fixed-dim": "#80d5cb",
+                        "secondary-fixed": "#d8e3fb",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-primary": "#ffffff",
+                        "outline": "#6e7977",
+                        "on-secondary-container": "#586377",
+                        "error-container": "#ffdad6",
+                        "on-error": "#ffffff",
+                        "on-surface-variant": "#3e4947",
+                        "primary-container": "#0f766e",
+                        "background": "#f8f9ff",
+                        "on-primary-fixed": "#00201d",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed-variant": "#00504a",
+                        "on-tertiary-fixed-variant": "#005048",
+                        "surface-container-low": "#eff4ff",
+                        "outline-variant": "#bdc9c6",
+                        "on-primary-container": "#a3faef",
+                        "primary": "#005c55",
+                        "on-secondary-fixed": "#111c2d",
+                        "secondary": "#545f73",
+                        "on-tertiary-fixed": "#00201c",
+                        "surface-container-high": "#dce9ff",
+                        "on-surface": "#0b1c30",
+                        "secondary-fixed-dim": "#bcc7de",
+                        "inverse-primary": "#80d5cb",
+                        "tertiary-fixed": "#71f8e4",
+                        "surface-tint": "#006a63",
+                        "on-error-container": "#93000a",
+                        "secondary-container": "#d5e0f8",
+                        "on-secondary-fixed-variant": "#3c475a",
+                        "error": "#ba1a1a",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-dim": "#cbdbf5",
+                        "tertiary-fixed-dim": "#4fdbc8"
+                    },
+                    fontFamily: {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Inter"],
+                        "label": ["Inter"],
+                        "mono": ["IBM Plex Mono"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #bdc9c6;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary-fixed-dim">
+<!-- SideNavBar (Execution from JSON) -->
+<aside class="fixed left-0 top-0 h-screen w-[260px] bg-slate-50 dark:bg-slate-900 flex flex-col py-6 px-4 z-50">
+<div class="mb-10 px-2">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-primary-container flex items-center justify-center text-white shadow-lg">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">analytics</span>
+</div>
+<div>
+<h1 class="text-xl font-bold text-teal-800 dark:text-teal-200 font-headline leading-none">Zaheer AI</h1>
+<p class="text-[10px] uppercase tracking-widest text-slate-500 mt-1 font-bold">Restaurant Intelligence</p>
+</div>
+</div>
+<div class="mt-6 p-3 rounded-lg bg-surface-container-low border border-outline-variant/20">
+<p class="text-[11px] text-slate-400 font-medium">LOCATION</p>
+<p class="text-xs font-semibold text-teal-700 truncate">Al Baik — Riyadh Main Branch</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1 custom-scrollbar overflow-y-auto">
+<!-- Navigation Items Mapping -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-teal-600 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors duration-200 font-headline font-medium text-sm tracking-tight" href="#">
+<span class="material-symbols-outlined">dashboard</span> Overview
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-teal-600 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors duration-200 font-headline font-medium text-sm tracking-tight" href="#">
+<span class="material-symbols-outlined">restaurant</span> Operations
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-teal-600 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors duration-200 font-headline font-medium text-sm tracking-tight" href="#">
+<span class="material-symbols-outlined">security_update_good</span> Safety &amp; Compliance
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-teal-600 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors duration-200 font-headline font-medium text-sm tracking-tight" href="#">
+<span class="material-symbols-outlined">analytics</span> Customer Analytics
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-teal-600 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors duration-200 font-headline font-medium text-sm tracking-tight" href="#">
+<span class="material-symbols-outlined">privacy_tip</span> Security
+            </a>
+<!-- ACTIVE TAB: Cameras & Zones -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-teal-700 dark:text-teal-400 font-semibold border-l-4 border-teal-600 bg-teal-50/50 dark:bg-teal-900/20 font-headline text-sm tracking-tight" href="#">
+<span class="material-symbols-outlined">videocam</span> Cameras &amp; Zones
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-teal-600 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors duration-200 font-headline font-medium text-sm tracking-tight" href="#">
+<span class="material-symbols-outlined">notifications_active</span> Alerts Center
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-teal-600 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors duration-200 font-headline font-medium text-sm tracking-tight" href="#">
+<span class="material-symbols-outlined">description</span> Reports
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-teal-600 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors duration-200 font-headline font-medium text-sm tracking-tight" href="#">
+<span class="material-symbols-outlined">settings</span> Settings
+            </a>
+</nav>
+<div class="pt-6 border-t border-slate-200/50">
+<div class="flex items-center gap-3 px-2">
+<div class="w-8 h-8 rounded-full bg-slate-200 overflow-hidden">
+<img alt="Admin Avatar" class="w-full h-full object-cover" data-alt="Professional headshot of a male operations manager" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVrRhZogRJu138rB7TVDTBNL_O66qvnF4cVI4zKkN7On_UE-_XR69ITdZQ-_WIt5bJ76eer8bhfjZAd6cfrGJPgZYHqc5CWyanOlY9epC4XWbwZpzgXOmo8GLrBtIm7ABgBFJbsA7uMEDSeSGZbNlscgFJnn14wF838EGuHb4M5JFl5oqWqxplWOHACqLDUNEhf6WNIt99-JIZRJPAq6JOiE_BBCzHPh1hIgSWBvOMA9_iNfkFNqX5rQQcmSqV8AxjJQne9LPUCbr5"/>
+</div>
+<div>
+<p class="text-xs font-bold text-on-surface">Zubair Ahmed</p>
+<p class="text-[10px] text-slate-500">System Admin</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- TopNavBar (Execution from JSON) -->
+<header class="fixed top-0 right-0 w-[calc(100%-260px)] h-16 glass-panel border-b border-slate-100 z-40 flex justify-between items-center px-8">
+<div class="flex items-center gap-4">
+<span class="text-sm font-headline text-slate-400">Dashboard</span>
+<span class="text-slate-300">/</span>
+<span class="text-sm font-headline text-teal-700 font-bold border-b-2 border-teal-600 pb-1">Cameras &amp; Zones</span>
+</div>
+<div class="flex items-center gap-6">
+<button class="text-slate-500 hover:text-teal-600 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-slate-500 hover:text-teal-600 transition-colors">
+<span class="material-symbols-outlined">calendar_today</span>
+</button>
+<div class="h-8 w-px bg-slate-200"></div>
+<div class="flex items-center gap-3">
+<div class="text-right">
+<p class="text-[10px] font-mono text-slate-500 leading-none">SYSTEM TIME</p>
+<p class="text-xs font-mono font-bold text-on-surface">14:22:08 UTC+3</p>
+</div>
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-[260px] pt-16 min-h-screen p-8 space-y-8">
+<!-- Bento Header Section -->
+<div class="grid grid-cols-12 gap-6 items-start">
+<!-- AI Model Status Cards (4 Cards) -->
+<div class="col-span-12 lg:col-span-8 grid grid-cols-1 md:grid-cols-4 gap-4">
+<div class="bg-surface-container-lowest p-5 rounded-xl shadow-sm border border-outline-variant/10 flex flex-col justify-between h-32 hover:translate-y-[-2px] transition-transform">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">view_in_ar</span>
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-[10px] font-bold text-on-primary-fixed font-headline">ACTIVE</span>
+</div>
+<div>
+<p class="text-[10px] font-label text-slate-500 uppercase tracking-wider">Object Detection</p>
+<p class="text-lg font-headline font-bold text-on-surface">99.8% Acc.</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-5 rounded-xl shadow-sm border border-outline-variant/10 flex flex-col justify-between h-32 hover:translate-y-[-2px] transition-transform">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">accessibility_new</span>
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-[10px] font-bold text-on-primary-fixed font-headline">ACTIVE</span>
+</div>
+<div>
+<p class="text-[10px] font-label text-slate-500 uppercase tracking-wider">Pose Estimation</p>
+<p class="text-lg font-headline font-bold text-on-surface">Real-time</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-5 rounded-xl shadow-sm border border-outline-variant/10 flex flex-col justify-between h-32 hover:translate-y-[-2px] transition-transform">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">engineering</span>
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-[10px] font-bold text-on-primary-fixed font-headline">ACTIVE</span>
+</div>
+<div>
+<p class="text-[10px] font-label text-slate-500 uppercase tracking-wider">PPE Detection</p>
+<p class="text-lg font-headline font-bold text-on-surface">Safety On</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-5 rounded-xl shadow-sm border border-outline-variant/10 flex flex-col justify-between h-32 hover:translate-y-[-2px] transition-transform">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">groups</span>
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-[10px] font-bold text-on-primary-fixed font-headline">ACTIVE</span>
+</div>
+<div>
+<p class="text-[10px] font-label text-slate-500 uppercase tracking-wider">Crowd Counting</p>
+<p class="text-lg font-headline font-bold text-on-surface">Cap. 85%</p>
+</div>
+</div>
+</div>
+<!-- Quick Actions / Meta -->
+<div class="col-span-12 lg:col-span-4 bg-primary-container text-on-primary-container p-6 rounded-xl shadow-lg relative overflow-hidden h-32">
+<div class="relative z-10">
+<h3 class="font-headline font-bold text-lg leading-tight">Add New Zone</h3>
+<p class="text-xs opacity-80 mt-1 max-w-[200px]">Define exclusion areas or custom tracking polygons.</p>
+<button class="mt-4 flex items-center gap-2 bg-on-primary-container text-primary-container px-4 py-1.5 rounded-lg text-xs font-bold font-headline hover:bg-white transition-colors">
+<span class="material-symbols-outlined text-sm">add_circle</span> Initialize Wizard
+                    </button>
+</div>
+<span class="material-symbols-outlined absolute -right-4 -bottom-4 text-9xl opacity-10 pointer-events-none">polyline</span>
+</div>
+</div>
+<!-- Main Workspace: Zone Map & Camera List -->
+<div class="grid grid-cols-12 gap-8">
+<!-- Zone Map (Visual Curator Principle) -->
+<div class="col-span-12 xl:col-span-7 space-y-4">
+<div class="flex justify-between items-end">
+<div>
+<h2 class="text-xl font-headline font-bold text-on-surface">Operational Zone Map</h2>
+<p class="text-xs text-slate-500 font-medium">Visualizing 12 camera nodes across 4 functional zones</p>
+</div>
+<div class="flex gap-2">
+<button class="p-2 rounded-lg bg-surface-container-lowest border border-outline-variant/20 text-slate-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-xl">layers</span>
+</button>
+<button class="p-2 rounded-lg bg-surface-container-lowest border border-outline-variant/20 text-slate-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-xl">zoom_in</span>
+</button>
+</div>
+</div>
+<div class="relative bg-surface-container-low rounded-2xl overflow-hidden aspect-[16/10] border border-outline-variant/10 shadow-inner group">
+<img alt="Restaurant Floor Plan" class="w-full h-full object-cover opacity-60 mix-blend-multiply transition-transform duration-700 group-hover:scale-105" data-alt="Technical architectural top-down schematic of a modern restaurant floor plan" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdtvnfjHgt_z26Xryoc3ToIgTNq9tl5zaZRH5kqN6IrzohKvR_XI1_0sY_Yo0YahW6xYgFjjgTp149dheMnTNmPJqTSOCJX1webDDtI0B19RV_Y7jpJaQ3HQO94Nz3Z0kz3ZBucRznMzlIH-lpDMhXhyRTyD8EkiVi072DasSc3VEVdcdN5mTRI_y_tB-nAGFq5To0fKo0JXP63Bhq3U_PFAeNSGTSXcJmZHDUJueKcoOxVHUB1ETtsK149WTaVNth8SfjboziVGA0"/>
+<!-- Overlay Zones -->
+<div class="absolute inset-0 p-8">
+<!-- Camera Nodes (Pins) -->
+<div class="absolute top-[20%] left-[30%] group/pin cursor-pointer">
+<div class="w-4 h-4 rounded-full bg-primary border-4 border-white shadow-xl animate-pulse"></div>
+<div class="hidden group-hover/pin:block absolute top-6 left-1/2 -translate-x-1/2 glass-panel p-2 rounded-lg border border-primary/20 whitespace-nowrap z-20">
+<p class="text-[10px] font-mono font-bold">CAM-01: Main Ent.</p>
+<p class="text-[8px] text-primary">Status: STREAMING</p>
+</div>
+</div>
+<div class="absolute top-[45%] left-[55%] group/pin cursor-pointer">
+<div class="w-4 h-4 rounded-full bg-primary border-4 border-white shadow-xl"></div>
+<div class="hidden group-hover/pin:block absolute top-6 left-1/2 -translate-x-1/2 glass-panel p-2 rounded-lg border border-primary/20 whitespace-nowrap z-20">
+<p class="text-[10px] font-mono font-bold">CAM-04: Dining A</p>
+<p class="text-[8px] text-primary">Status: STREAMING</p>
+</div>
+</div>
+<div class="absolute bottom-[25%] left-[15%] group/pin cursor-pointer">
+<div class="w-4 h-4 rounded-full bg-error border-4 border-white shadow-xl"></div>
+<div class="hidden group-hover/pin:block absolute top-6 left-1/2 -translate-x-1/2 glass-panel p-2 rounded-lg border border-error/20 whitespace-nowrap z-20">
+<p class="text-[10px] font-mono font-bold">CAM-11: Back Exit</p>
+<p class="text-[8px] text-error">Status: DISCONNECTED</p>
+</div>
+</div>
+<!-- Zone Outlines (SVG) -->
+<svg class="absolute inset-0 pointer-events-none w-full h-full" viewbox="0 0 800 500">
+<rect fill="rgba(0, 92, 85, 0.05)" height="200" rx="10" stroke="rgba(0, 92, 85, 0.2)" stroke-dasharray="8,8" stroke-width="2" width="300" x="50" y="50"></rect>
+<text class="text-[10px] font-mono fill-primary font-bold" x="60" y="45">ZONE_A: ENTRANCE</text>
+<rect fill="rgba(0, 92, 85, 0.05)" height="350" rx="10" stroke="rgba(0, 92, 85, 0.2)" stroke-dasharray="8,8" stroke-width="2" width="350" x="400" y="100"></rect>
+<text class="text-[10px] font-mono fill-primary font-bold" x="410" y="95">ZONE_B: DINING_MAIN</text>
+</svg>
+</div>
+<div class="absolute bottom-4 right-4 flex gap-4 bg-white/90 backdrop-blur-md px-4 py-2 rounded-full border border-slate-200 shadow-sm">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<span class="text-[10px] font-mono font-bold uppercase">Active (11)</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-error"></div>
+<span class="text-[10px] font-mono font-bold uppercase">Critical (1)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Camera List Table (Technical Precision) -->
+<div class="col-span-12 xl:col-span-5 space-y-4">
+<div class="flex justify-between items-end">
+<div>
+<h2 class="text-xl font-headline font-bold text-on-surface">Hardware Inventory</h2>
+<p class="text-xs text-slate-500 font-medium">12 Connected Devices</p>
+</div>
+<div class="flex items-center bg-surface-container-low px-3 py-1.5 rounded-lg border border-outline-variant/20">
+<span class="material-symbols-outlined text-sm text-slate-400">search</span>
+<input class="bg-transparent border-none text-[10px] focus:ring-0 placeholder:text-slate-400 w-32" placeholder="Filter Hardware..." type="text"/>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-2xl shadow-sm border border-outline-variant/10 overflow-hidden">
+<div class="overflow-x-auto custom-scrollbar">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/50">
+<th class="px-4 py-3 text-[10px] font-label text-slate-500 uppercase tracking-widest font-bold">Device Name</th>
+<th class="px-4 py-3 text-[10px] font-label text-slate-500 uppercase tracking-widest font-bold">Specs</th>
+<th class="px-4 py-3 text-[10px] font-label text-slate-500 uppercase tracking-widest font-bold">AI Models</th>
+<th class="px-4 py-3 text-[10px] font-label text-slate-500 uppercase tracking-widest font-bold">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<!-- Cam 1 -->
+<tr class="hover:bg-slate-50/50 transition-colors cursor-pointer group">
+<td class="px-4 py-4">
+<p class="text-sm font-bold text-on-surface font-headline">Main Entrance 01</p>
+<p class="text-[10px] font-mono text-slate-400">ID: ZHR-001A</p>
+</td>
+<td class="px-4 py-4">
+<p class="text-[10px] font-mono font-medium text-slate-600">4K HDR @ 30fps</p>
+<p class="text-[10px] font-mono text-slate-400">H.265 / 12Mbps</p>
+</td>
+<td class="px-4 py-4">
+<div class="flex gap-1">
+<span class="w-2 h-2 rounded-full bg-teal-500" title="Object Detection"></span>
+<span class="w-2 h-2 rounded-full bg-teal-500" title="Pose Estimation"></span>
+<span class="w-2 h-2 rounded-full bg-teal-500" title="Crowd Counting"></span>
+</div>
+</td>
+<td class="px-4 py-4">
+<span class="flex items-center gap-1.5 text-[10px] font-mono font-bold text-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+                                            STABLE
+                                        </span>
+</td>
+</tr>
+<!-- Cam 2 -->
+<tr class="hover:bg-slate-50/50 transition-colors cursor-pointer group">
+<td class="px-4 py-4">
+<p class="text-sm font-bold text-on-surface font-headline">Dining Area North</p>
+<p class="text-[10px] font-mono text-slate-400">ID: ZHR-002B</p>
+</td>
+<td class="px-4 py-4">
+<p class="text-[10px] font-mono font-medium text-slate-600">2K @ 60fps</p>
+<p class="text-[10px] font-mono text-slate-400">H.264 / 8Mbps</p>
+</td>
+<td class="px-4 py-4">
+<div class="flex gap-1">
+<span class="w-2 h-2 rounded-full bg-teal-500"></span>
+<span class="w-2 h-2 rounded-full bg-slate-300"></span>
+<span class="w-2 h-2 rounded-full bg-teal-500"></span>
+</div>
+</td>
+<td class="px-4 py-4">
+<span class="flex items-center gap-1.5 text-[10px] font-mono font-bold text-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+                                            STABLE
+                                        </span>
+</td>
+</tr>
+<!-- Cam 3 -->
+<tr class="hover:bg-slate-50/50 transition-colors cursor-pointer group">
+<td class="px-4 py-4">
+<p class="text-sm font-bold text-on-surface font-headline">Kitchen Prep - 01</p>
+<p class="text-[10px] font-mono text-slate-400">ID: ZHR-003K</p>
+</td>
+<td class="px-4 py-4">
+<p class="text-[10px] font-mono font-medium text-slate-600">4K HDR @ 30fps</p>
+<p class="text-[10px] font-mono text-slate-400">H.265 / 10Mbps</p>
+</td>
+<td class="px-4 py-4">
+<div class="flex gap-1">
+<span class="w-2 h-2 rounded-full bg-teal-500"></span>
+<span class="w-2 h-2 rounded-full bg-teal-500"></span>
+<span class="w-2 h-2 rounded-full bg-teal-500"></span>
+</div>
+</td>
+<td class="px-4 py-4">
+<span class="flex items-center gap-1.5 text-[10px] font-mono font-bold text-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+                                            STABLE
+                                        </span>
+</td>
+</tr>
+<!-- Cam 11 (The Offline one) -->
+<tr class="bg-error-container/5 hover:bg-error-container/10 transition-colors cursor-pointer group">
+<td class="px-4 py-4">
+<p class="text-sm font-bold text-on-error-container font-headline">Rear Loading Dock</p>
+<p class="text-[10px] font-mono text-error/60">ID: ZHR-011E</p>
+</td>
+<td class="px-4 py-4">
+<p class="text-[10px] font-mono font-medium text-error/80">N/A</p>
+<p class="text-[10px] font-mono text-error/60">PACKET_LOSS_80%</p>
+</td>
+<td class="px-4 py-4">
+<div class="flex gap-1">
+<span class="w-2 h-2 rounded-full bg-slate-300"></span>
+<span class="w-2 h-2 rounded-full bg-slate-300"></span>
+<span class="w-2 h-2 rounded-full bg-slate-300"></span>
+</div>
+</td>
+<td class="px-4 py-4">
+<span class="flex items-center gap-1.5 text-[10px] font-mono font-bold text-error">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                                            OFFLINE
+                                        </span>
+</td>
+</tr>
+<!-- More cams simulated -->
+<tr class="hover:bg-slate-50/50 transition-colors cursor-pointer group">
+<td class="px-4 py-4">
+<p class="text-sm font-bold text-on-surface font-headline">Counter POS Left</p>
+<p class="text-[10px] font-mono text-slate-400">ID: ZHR-004C</p>
+</td>
+<td class="px-4 py-4">
+<p class="text-[10px] font-mono font-medium text-slate-600">2K @ 30fps</p>
+<p class="text-[10px] font-mono text-slate-400">H.264 / 6Mbps</p>
+</td>
+<td class="px-4 py-4">
+<div class="flex gap-1">
+<span class="w-2 h-2 rounded-full bg-teal-500"></span>
+<span class="w-2 h-2 rounded-full bg-slate-300"></span>
+<span class="w-2 h-2 rounded-full bg-slate-300"></span>
+</div>
+</td>
+<td class="px-4 py-4">
+<span class="flex items-center gap-1.5 text-[10px] font-mono font-bold text-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+                                            STABLE
+                                        </span>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/50 transition-colors cursor-pointer group">
+<td class="px-4 py-4">
+<p class="text-sm font-bold text-on-surface font-headline">Freezer Storage</p>
+<p class="text-[10px] font-mono text-slate-400">ID: ZHR-005S</p>
+</td>
+<td class="px-4 py-4">
+<p class="text-[10px] font-mono font-medium text-slate-600">1080p @ 15fps</p>
+<p class="text-[10px] font-mono text-slate-400">H.264 / 4Mbps</p>
+</td>
+<td class="px-4 py-4">
+<div class="flex gap-1">
+<span class="w-2 h-2 rounded-full bg-teal-500"></span>
+<span class="w-2 h-2 rounded-full bg-teal-500"></span>
+<span class="w-2 h-2 rounded-full bg-slate-300"></span>
+</div>
+</td>
+<td class="px-4 py-4">
+<span class="flex items-center gap-1.5 text-[10px] font-mono font-bold text-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+                                            STABLE
+                                        </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-4 bg-surface-container-low/30 border-t border-slate-100 flex justify-between items-center">
+<button class="text-[10px] font-bold text-primary flex items-center gap-1">
+                            VIEW ALL 12 CAMERAS <span class="material-symbols-outlined text-xs">arrow_forward</span>
+</button>
+<p class="text-[10px] font-mono text-slate-400">FIRMWARE V4.2.1-STABLE</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Detail Insights Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm border border-outline-variant/10">
+<div class="flex items-center gap-3 mb-4">
+<div class="p-2 rounded-lg bg-surface-container text-primary">
+<span class="material-symbols-outlined">storage</span>
+</div>
+<h3 class="font-headline font-bold text-sm">Storage Utilization</h3>
+</div>
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden mb-2">
+<div class="h-full bg-primary w-[78%]"></div>
+</div>
+<div class="flex justify-between text-[10px] font-mono font-bold text-slate-500">
+<span>14.2 TB / 18.0 TB</span>
+<span>78%</span>
+</div>
+<p class="text-[11px] text-slate-400 mt-3 italic">Retaining high-res footage for 30 days per compliance.</p>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm border border-outline-variant/10">
+<div class="flex items-center gap-3 mb-4">
+<div class="p-2 rounded-lg bg-surface-container text-primary">
+<span class="material-symbols-outlined">memory</span>
+</div>
+<h3 class="font-headline font-bold text-sm">Edge Processing Load</h3>
+</div>
+<div class="grid grid-cols-4 gap-2">
+<div class="h-10 bg-primary/20 rounded-sm"></div>
+<div class="h-10 bg-primary/40 rounded-sm"></div>
+<div class="h-10 bg-primary/60 rounded-sm"></div>
+<div class="h-10 bg-primary rounded-sm animate-pulse"></div>
+</div>
+<div class="flex justify-between text-[10px] font-mono font-bold text-slate-500 mt-2">
+<span>Avg CPU: 42%</span>
+<span>GPU: 89%</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm border border-outline-variant/10">
+<div class="flex items-center gap-3 mb-4">
+<div class="p-2 rounded-lg bg-surface-container text-primary">
+<span class="material-symbols-outlined">network_check</span>
+</div>
+<h3 class="font-headline font-bold text-sm">Bandwidth Latency</h3>
+</div>
+<div class="flex items-baseline gap-1">
+<span class="text-2xl font-mono font-bold text-on-surface">12</span>
+<span class="text-xs font-mono text-slate-400">ms</span>
+</div>
+<p class="text-[10px] font-bold text-primary mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">trending_down</span> 
+                    4% decrease from last hour
+                </p>
+</div>
+</div>
+</main>
+<!-- Floating Action Button (Only on relevant pages) -->
+<button class="fixed bottom-8 right-8 w-14 h-14 rounded-full bg-gradient-to-br from-primary to-primary-container text-white shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all group z-50">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">video_camera_back_add</span>
+<div class="absolute right-16 px-4 py-2 bg-inverse-surface text-inverse-on-surface rounded-lg text-xs font-bold whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-xl">
+            Register New Camera
+        </div>
+</button>
+</body></html>

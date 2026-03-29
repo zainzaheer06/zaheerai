@@ -1,0 +1,363 @@
+{% extends "base.html" %}
+
+{% block title %}System Configuration{% endblock %}
+
+{% block page_heading %}System Configuration{% endblock %}
+
+{% block content %}
+
+<!-- Breadcrumbs & Header -->
+<div class="mb-10">
+<div class="flex items-center gap-2 text-xs font-medium text-slate-400 uppercase tracking-widest mb-2">
+<span>Zaheer AI</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-primary">Settings</span>
+</div>
+<h1 class="text-3xl font-headline font-bold text-on-background tracking-tight">System Configuration</h1>
+<p class="text-slate-500 mt-1">Manage your restaurant parameters, user access, and third-party integrations.</p>
+</div>
+<!-- Custom Styled Tabs -->
+<div class="flex gap-1 p-1 bg-surface-container-low w-fit rounded-xl mb-8">
+<button class="px-6 py-2.5 rounded-lg bg-white shadow-sm text-sm font-semibold text-primary">General</button>
+<button class="px-6 py-2.5 rounded-lg hover:bg-white/50 text-sm font-medium text-slate-500">Notifications</button>
+<button class="px-6 py-2.5 rounded-lg hover:bg-white/50 text-sm font-medium text-slate-500">Users &amp; Roles</button>
+<button class="px-6 py-2.5 rounded-lg hover:bg-white/50 text-sm font-medium text-slate-500">Integrations</button>
+</div>
+<div class="grid grid-cols-12 gap-8">
+<!-- Left Column: Settings Sections -->
+<div class="col-span-12 lg:col-span-8 space-y-8">
+<!-- General Settings Section -->
+<section class="bg-surface-container-lowest rounded-xl p-8 border border-outline-variant/10 shadow-sm">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-primary">storefront</span>
+<h3 class="text-lg font-headline font-bold">General Information</h3>
+</div>
+<div class="grid grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">Restaurant Name</label>
+<input class="w-full bg-surface-container-low border-none rounded-lg text-sm font-medium text-slate-600 px-4 py-3 cursor-not-allowed" readonly="" type="text" value="Dunkin' Donuts — Riyadh Main Branch"/>
+</div>
+<div class="space-y-2">
+<label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">Branch ID</label>
+<input class="w-full bg-surface-container-low border-none rounded-lg text-sm font-mono text-slate-600 px-4 py-3 cursor-not-allowed" readonly="" type="text" value="RYD-001-HQ"/>
+</div>
+<div class="space-y-2 col-span-2">
+<label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">Physical Address</label>
+<input class="w-full bg-surface-container-low border-none rounded-lg text-sm font-medium text-slate-600 px-4 py-3 cursor-not-allowed" readonly="" type="text" value="King Fahd Rd, Al Olaya, Riyadh 12212, Saudi Arabia"/>
+</div>
+<div class="space-y-2">
+<label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">Primary Timezone</label>
+<input class="w-full bg-surface-container-low border-none rounded-lg text-sm font-medium text-slate-600 px-4 py-3 cursor-not-allowed" readonly="" type="text" value="Asia/Riyadh (GMT+3)"/>
+</div>
+<div class="space-y-2">
+<label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">Business Type</label>
+<input class="w-full bg-surface-container-low border-none rounded-lg text-sm font-medium text-slate-600 px-4 py-3 cursor-not-allowed" readonly="" type="text" value="Quick Service Restaurant (QSR)"/>
+</div>
+</div>
+</section>
+<!-- Users & Roles Table -->
+<section class="bg-surface-container-lowest rounded-xl overflow-hidden border border-outline-variant/10 shadow-sm">
+<div class="p-8 pb-4 flex justify-between items-end">
+<div>
+<div class="flex items-center gap-3 mb-1">
+<span class="material-symbols-outlined text-primary">group</span>
+<h3 class="text-lg font-headline font-bold">Users &amp; Roles</h3>
+</div>
+<p class="text-xs text-slate-500">Manage team members and their access levels.</p>
+</div>
+<button class="bg-gradient-to-br from-primary to-primary-container text-white px-5 py-2 rounded-xl text-sm font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">add</span> Add User
+                        </button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-low/50">
+<tr>
+<th class="px-8 py-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Name &amp; Email</th>
+<th class="px-8 py-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Role</th>
+<th class="px-8 py-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Status</th>
+<th class="px-8 py-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<tr class="hover:bg-surface-container/20 transition-colors">
+<td class="px-8 py-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-xs">AA</div>
+<div>
+<p class="text-sm font-semibold text-slate-700">Ahmed Al-Saud</p>
+<p class="text-xs text-slate-400">ahmed.s@albaik.com.sa</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-4">
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high text-on-secondary-container text-[10px] font-bold uppercase tracking-tight">Admin</span>
+</td>
+<td class="px-8 py-4">
+<div class="flex items-center gap-2">
+<div class="w-1.5 h-1.5 rounded-full bg-primary"></div>
+<span class="text-xs font-medium text-slate-600">Active</span>
+</div>
+</td>
+<td class="px-8 py-4 text-right">
+<button class="text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container/20 transition-colors">
+<td class="px-8 py-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-secondary-container/30 flex items-center justify-center text-secondary font-bold text-xs">SM</div>
+<div>
+<p class="text-sm font-semibold text-slate-700">Sarah Miller</p>
+<p class="text-xs text-slate-400">s.miller@zaheer.ai</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-4">
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-on-secondary-container text-[10px] font-bold uppercase tracking-tight">Operations</span>
+</td>
+<td class="px-8 py-4">
+<div class="flex items-center gap-2">
+<div class="w-1.5 h-1.5 rounded-full bg-primary"></div>
+<span class="text-xs font-medium text-slate-600">Active</span>
+</div>
+</td>
+<td class="px-8 py-4 text-right">
+<button class="text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container/20 transition-colors">
+<td class="px-8 py-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-tertiary-fixed/30 flex items-center justify-center text-tertiary font-bold text-xs">OM</div>
+<div>
+<p class="text-sm font-semibold text-slate-700">Omar Mansoor</p>
+<p class="text-xs text-slate-400">o.mansoor@albaik.com.sa</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-4">
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-on-secondary-container text-[10px] font-bold uppercase tracking-tight">Manager</span>
+</td>
+<td class="px-8 py-4">
+<div class="flex items-center gap-2">
+<div class="w-1.5 h-1.5 rounded-full bg-slate-300"></div>
+<span class="text-xs font-medium text-slate-400">Away</span>
+</div>
+</td>
+<td class="px-8 py-4 text-right">
+<button class="text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container/20 transition-colors">
+<td class="px-8 py-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-error-container/40 flex items-center justify-center text-error font-bold text-xs">LB</div>
+<div>
+<p class="text-sm font-semibold text-slate-700">Layla Badr</p>
+<p class="text-xs text-slate-400">l.badr@albaik.com.sa</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-4">
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-on-secondary-container text-[10px] font-bold uppercase tracking-tight">Security</span>
+</td>
+<td class="px-8 py-4">
+<div class="flex items-center gap-2">
+<div class="w-1.5 h-1.5 rounded-full bg-error"></div>
+<span class="text-xs font-medium text-slate-600">Deactivated</span>
+</div>
+</td>
+<td class="px-8 py-4 text-right">
+<button class="text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container/20 transition-colors">
+<td class="px-8 py-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 font-bold text-xs">KK</div>
+<div>
+<p class="text-sm font-semibold text-slate-700">Khalid Khan</p>
+<p class="text-xs text-slate-400">k.khan@partner.ai</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-4">
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-on-secondary-container text-[10px] font-bold uppercase tracking-tight">Auditor</span>
+</td>
+<td class="px-8 py-4">
+<div class="flex items-center gap-2">
+<div class="w-1.5 h-1.5 rounded-full bg-primary"></div>
+<span class="text-xs font-medium text-slate-600">Active</span>
+</div>
+</td>
+<td class="px-8 py-4 text-right">
+<button class="text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Integrations Bento Grid -->
+<section>
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-primary">hub</span>
+<h3 class="text-lg font-headline font-bold">External Integrations</h3>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<!-- POS Card -->
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/10 flex flex-col justify-between">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-3xl">point_of_sale</span>
+</div>
+<span class="text-[10px] font-bold uppercase text-primary bg-primary-fixed/30 px-2 py-0.5 rounded-full">Connected</span>
+</div>
+<div>
+<h4 class="font-bold text-sm">POS System</h4>
+<p class="text-xs text-slate-500 mt-1">Live sync for sales and transaction patterns.</p>
+</div>
+<button class="mt-6 text-xs font-bold text-slate-400 hover:text-primary transition-colors flex items-center gap-1 uppercase tracking-widest">
+                                Configure <span class="material-symbols-outlined text-[14px]">settings</span>
+</button>
+</div>
+<!-- WhatsApp Card -->
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/10 flex flex-col justify-between">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 rounded-lg bg-[#E7FFED] flex items-center justify-center">
+<span class="material-symbols-outlined text-[#25D366] text-3xl">chat</span>
+</div>
+<span class="text-[10px] font-bold uppercase text-primary bg-primary-fixed/30 px-2 py-0.5 rounded-full">Connected</span>
+</div>
+<div>
+<h4 class="font-bold text-sm">WhatsApp Business</h4>
+<p class="text-xs text-slate-500 mt-1">Real-time alerts for critical safety breaches.</p>
+</div>
+<button class="mt-6 text-xs font-bold text-slate-400 hover:text-primary transition-colors flex items-center gap-1 uppercase tracking-widest">
+                                Configure <span class="material-symbols-outlined text-[14px]">settings</span>
+</button>
+</div>
+<!-- Slack Card -->
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/10 flex flex-col justify-between opacity-80 group hover:opacity-100 transition-all">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 rounded-lg bg-slate-100 flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-400 text-3xl">forum</span>
+</div>
+<span class="text-[10px] font-bold uppercase text-slate-400 bg-slate-200 px-2 py-0.5 rounded-full">Disconnected</span>
+</div>
+<div>
+<h4 class="font-bold text-sm">Slack Channels</h4>
+<p class="text-xs text-slate-500 mt-1">Push reports directly to #ops-monitoring.</p>
+</div>
+<button class="mt-6 text-xs font-bold text-primary group-hover:underline uppercase tracking-widest">
+                                Connect Service
+                            </button>
+</div>
+<!-- ERP Card -->
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/10 flex flex-col justify-between opacity-80 group hover:opacity-100 transition-all">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 rounded-lg bg-slate-100 flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-400 text-3xl">database</span>
+</div>
+<span class="text-[10px] font-bold uppercase text-slate-400 bg-slate-200 px-2 py-0.5 rounded-full">Disconnected</span>
+</div>
+<div>
+<h4 class="font-bold text-sm">Enterprise ERP</h4>
+<p class="text-xs text-slate-500 mt-1">Automated inventory based on AI analysis.</p>
+</div>
+<button class="mt-6 text-xs font-bold text-primary group-hover:underline uppercase tracking-widest">
+                                Connect Service
+                            </button>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Contextual Notifications & Action Panel -->
+<div class="col-span-12 lg:col-span-4 space-y-6">
+<!-- Notification Control Center -->
+<div class="bg-white rounded-xl p-8 border border-outline-variant/10 shadow-sm sticky top-24">
+<div class="flex items-center gap-3 mb-8">
+<span class="material-symbols-outlined text-primary">notifications_active</span>
+<h3 class="text-lg font-headline font-bold">Notification Pulse</h3>
+</div>
+<div class="space-y-6">
+<!-- Toggle Group -->
+<div class="flex items-center justify-between">
+<div>
+<p class="text-sm font-bold text-slate-700">Email Digests</p>
+<p class="text-[11px] text-slate-400">Daily operational summaries</p>
+</div>
+<button class="w-10 h-5 bg-primary rounded-full relative transition-all">
+<div class="w-4 h-4 bg-white rounded-full absolute right-0.5 top-0.5 shadow-sm"></div>
+</button>
+</div>
+<div class="flex items-center justify-between">
+<div>
+<p class="text-sm font-bold text-slate-700">SMS Alerts</p>
+<p class="text-[11px] text-slate-400">Critical fire &amp; security alerts</p>
+</div>
+<button class="w-10 h-5 bg-primary rounded-full relative transition-all">
+<div class="w-4 h-4 bg-white rounded-full absolute right-0.5 top-0.5 shadow-sm"></div>
+</button>
+</div>
+<div class="flex items-center justify-between">
+<div>
+<p class="text-sm font-bold text-slate-700">WhatsApp Broadcast</p>
+<p class="text-[11px] text-slate-400">Shift handovers &amp; zone status</p>
+</div>
+<button class="w-10 h-5 bg-slate-200 rounded-full relative transition-all">
+<div class="w-4 h-4 bg-white rounded-full absolute left-0.5 top-0.5 shadow-sm"></div>
+</button>
+</div>
+<div class="pt-6 border-t border-slate-100">
+<label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block mb-4">Minimum Alert Severity</label>
+<div class="space-y-2">
+<label class="flex items-center gap-3 p-3 rounded-lg border border-slate-100 cursor-pointer hover:bg-slate-50 transition-colors">
+<input class="text-primary focus:ring-primary border-slate-300" name="severity" type="radio"/>
+<span class="text-sm font-medium text-slate-600">Informational (All)</span>
+</label>
+<label class="flex items-center gap-3 p-3 rounded-lg border border-primary/20 bg-primary/5 cursor-pointer">
+<input checked="" class="text-primary focus:ring-primary border-slate-300" name="severity" type="radio"/>
+<span class="text-sm font-bold text-primary">Priority Only</span>
+</label>
+<label class="flex items-center gap-3 p-3 rounded-lg border border-slate-100 cursor-pointer hover:bg-slate-50 transition-colors">
+<input class="text-primary focus:ring-primary border-slate-300" name="severity" type="radio"/>
+<span class="text-sm font-medium text-slate-600">Critical Emergencies Only</span>
+</label>
+</div>
+</div>
+<div class="pt-8">
+<button class="w-full py-4 bg-primary text-white font-bold rounded-xl shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-[0.98] transition-all">
+                                Save System State
+                            </button>
+<p class="text-center text-[10px] text-slate-400 mt-4 font-mono">Last updated: 2023-10-24 14:22:01</p>
+</div>
+</div>
+</div>
+<!-- Secondary Info Card -->
+<div class="bg-surface-container rounded-xl p-6 border border-primary/10">
+<h4 class="text-xs font-bold text-teal-800 uppercase tracking-widest mb-3">System Health</h4>
+<div class="flex items-center justify-between mb-2">
+<span class="text-xs text-slate-600 font-medium">Model Version</span>
+<span class="text-xs font-mono font-bold text-teal-700">v4.8.2-stable</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-xs text-slate-600 font-medium">Uptime</span>
+<span class="text-xs font-mono font-bold text-teal-700">99.98%</span>
+</div>
+</div>
+</div>
+</div>
+
+{% endblock %}

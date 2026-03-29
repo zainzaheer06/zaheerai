@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Settings — Zaheer AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-container-highest": "#d3e4fe",
+              "surface": "#f8f9ff",
+              "tertiary": "#005c52",
+              "surface-container": "#e5eeff",
+              "primary-fixed": "#9cf2e8",
+              "on-tertiary-container": "#84ffec",
+              "surface-variant": "#d3e4fe",
+              "tertiary-container": "#00776b",
+              "inverse-surface": "#213145",
+              "on-background": "#0b1c30",
+              "on-secondary": "#ffffff",
+              "surface-bright": "#f8f9ff",
+              "primary-fixed-dim": "#80d5cb",
+              "secondary-fixed": "#d8e3fb",
+              "inverse-on-surface": "#eaf1ff",
+              "on-primary": "#ffffff",
+              "outline": "#6e7977",
+              "on-secondary-container": "#586377",
+              "error-container": "#ffdad6",
+              "on-error": "#ffffff",
+              "on-surface-variant": "#3e4947",
+              "primary-container": "#0f766e",
+              "background": "#f8f9ff",
+              "on-primary-fixed": "#00201d",
+              "on-tertiary": "#ffffff",
+              "on-primary-fixed-variant": "#00504a",
+              "on-tertiary-fixed-variant": "#005048",
+              "surface-container-low": "#eff4ff",
+              "outline-variant": "#bdc9c6",
+              "on-primary-container": "#a3faef",
+              "primary": "#005c55",
+              "on-secondary-fixed": "#111c2d",
+              "secondary": "#545f73",
+              "on-tertiary-fixed": "#00201c",
+              "surface-container-high": "#dce9ff",
+              "on-surface": "#0b1c30",
+              "secondary-fixed-dim": "#bcc7de",
+              "inverse-primary": "#80d5cb",
+              "tertiary-fixed": "#71f8e4",
+              "surface-tint": "#006a63",
+              "on-error-container": "#93000a",
+              "secondary-container": "#d5e0f8",
+              "on-secondary-fixed-variant": "#3c475a",
+              "error": "#ba1a1a",
+              "surface-container-lowest": "#ffffff",
+              "surface-dim": "#cbdbf5",
+              "tertiary-fixed-dim": "#4fdbc8"
+            },
+            fontFamily: {
+              "headline": ["Plus Jakarta Sans"],
+              "body": ["Inter"],
+              "label": ["Inter"],
+              "mono": ["IBM Plex Mono"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .font-headline { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .font-mono { font-family: 'IBM Plex Mono', monospace; }
+        .glass-panel { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(12px); }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex">
+<!-- SideNavBar (Shared Component) -->
+<aside class="fixed left-0 top-0 h-screen w-[260px] bg-slate-50 dark:bg-slate-900 border-r border-slate-100 dark:border-slate-800 flex flex-col py-6 px-4 z-50">
+<div class="mb-8 px-2 flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-primary-container flex items-center justify-center text-white">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">restaurant</span>
+</div>
+<div>
+<h1 class="text-xl font-bold text-teal-800 dark:text-teal-200 font-headline tracking-tight">Zaheer AI</h1>
+<p class="text-[10px] uppercase tracking-widest text-slate-500 font-bold">Restaurant Intelligence</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-['Plus_Jakarta_Sans'] font-medium text-sm tracking-tight">Overview</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">restaurant</span>
+<span class="font-['Plus_Jakarta_Sans'] font-medium text-sm tracking-tight">Operations</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">security_update_good</span>
+<span class="font-['Plus_Jakarta_Sans'] font-medium text-sm tracking-tight">Safety &amp; Compliance</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-['Plus_Jakarta_Sans'] font-medium text-sm tracking-tight">Customer Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">privacy_tip</span>
+<span class="font-['Plus_Jakarta_Sans'] font-medium text-sm tracking-tight">Security</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">videocam</span>
+<span class="font-['Plus_Jakarta_Sans'] font-medium text-sm tracking-tight">Cameras &amp; Zones</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">notifications_active</span>
+<span class="font-['Plus_Jakarta_Sans'] font-medium text-sm tracking-tight">Alerts Center</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="font-['Plus_Jakarta_Sans'] font-medium text-sm tracking-tight">Reports</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-teal-700 dark:text-teal-400 font-semibold border-l-4 border-teal-600 bg-teal-50/50 dark:bg-teal-900/20 transition-all scale-[0.99]" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-['Plus_Jakarta_Sans'] font-medium text-sm tracking-tight">Settings</span>
+</a>
+</nav>
+<div class="mt-auto p-4 bg-slate-100/50 dark:bg-slate-800/50 rounded-xl">
+<p class="text-[10px] text-slate-400 font-bold uppercase mb-2">Current Branch</p>
+<p class="text-xs font-semibold text-slate-700 dark:text-slate-200">Al Baik — Riyadh Main Branch</p>
+</div>
+</aside>
+<!-- TopNavBar (Shared Component) -->
+<header class="fixed top-0 right-0 w-[calc(100%-260px)] h-16 bg-white/70 dark:bg-slate-950/70 backdrop-blur-xl border-b border-slate-100 dark:border-slate-800 flex justify-between items-center px-8 z-40">
+<div class="flex items-center gap-8">
+<h2 class="text-sm font-['Plus_Jakarta_Sans'] font-bold text-teal-700 uppercase tracking-tighter">System Configuration</h2>
+<div class="flex gap-6">
+<a class="text-slate-500 dark:text-slate-400 text-sm font-['Plus_Jakarta_Sans'] hover:text-teal-600" href="#">Dashboard</a>
+<a class="text-slate-500 dark:text-slate-400 text-sm font-['Plus_Jakarta_Sans'] hover:text-teal-600" href="#">Analytics</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center text-slate-500 hover:text-teal-600 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center text-slate-500 hover:text-teal-600 transition-colors">
+<span class="material-symbols-outlined">calendar_today</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-slate-200 overflow-hidden ml-2 border border-slate-100">
+<img class="w-full h-full object-cover" data-alt="User avatar for administrative profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsezTQKt7zk9dXxrm9EOWX3GZ2qF0dpxzr8h6c0filARF8_kv0lTDZ78MqkjFUwPPpj00-jUPL42aBsidcVodLk-V-nt8k4B-rCTEd3N6iNZo5r8BChn8MYrScY90yTHS6Onx5P6fL1vwcZqfmfy48wkbM41CKds8Xr4EMyFg6fJwvMvp1QmEsbvWmTWBpmePINgLgI9nmYXQBwJtlqeASKHrQxT4wdeE-dkW66N9HH9QUe5EHowKeUdlrCBuZ3PVGf1W4EGuTuxj6"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-[260px] mt-16 p-8 w-full">
+<!-- Breadcrumbs & Header -->
+<div class="mb-10">
+<div class="flex items-center gap-2 text-xs font-medium text-slate-400 uppercase tracking-widest mb-2">
+<span>Zaheer AI</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-primary">Settings</span>
+</div>
+<h1 class="text-3xl font-headline font-bold text-on-background tracking-tight">System Configuration</h1>
+<p class="text-slate-500 mt-1">Manage your restaurant parameters, user access, and third-party integrations.</p>
+</div>
+<!-- Custom Styled Tabs -->
+<div class="flex gap-1 p-1 bg-surface-container-low w-fit rounded-xl mb-8">
+<button class="px-6 py-2.5 rounded-lg bg-white shadow-sm text-sm font-semibold text-primary">General</button>
+<button class="px-6 py-2.5 rounded-lg hover:bg-white/50 text-sm font-medium text-slate-500">Notifications</button>
+<button class="px-6 py-2.5 rounded-lg hover:bg-white/50 text-sm font-medium text-slate-500">Users &amp; Roles</button>
+<button class="px-6 py-2.5 rounded-lg hover:bg-white/50 text-sm font-medium text-slate-500">Integrations</button>
+</div>
+<div class="grid grid-cols-12 gap-8">
+<!-- Left Column: Settings Sections -->
+<div class="col-span-12 lg:col-span-8 space-y-8">
+<!-- General Settings Section -->
+<section class="bg-surface-container-lowest rounded-xl p-8 border border-outline-variant/10 shadow-sm">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-primary">storefront</span>
+<h3 class="text-lg font-headline font-bold">General Information</h3>
+</div>
+<div class="grid grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">Restaurant Name</label>
+<input class="w-full bg-surface-container-low border-none rounded-lg text-sm font-medium text-slate-600 px-4 py-3 cursor-not-allowed" readonly="" type="text" value="Al Baik — Riyadh Main Branch"/>
+</div>
+<div class="space-y-2">
+<label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">Branch ID</label>
+<input class="w-full bg-surface-container-low border-none rounded-lg text-sm font-mono text-slate-600 px-4 py-3 cursor-not-allowed" readonly="" type="text" value="RYD-001-HQ"/>
+</div>
+<div class="space-y-2 col-span-2">
+<label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">Physical Address</label>
+<input class="w-full bg-surface-container-low border-none rounded-lg text-sm font-medium text-slate-600 px-4 py-3 cursor-not-allowed" readonly="" type="text" value="King Fahd Rd, Al Olaya, Riyadh 12212, Saudi Arabia"/>
+</div>
+<div class="space-y-2">
+<label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">Primary Timezone</label>
+<input class="w-full bg-surface-container-low border-none rounded-lg text-sm font-medium text-slate-600 px-4 py-3 cursor-not-allowed" readonly="" type="text" value="Asia/Riyadh (GMT+3)"/>
+</div>
+<div class="space-y-2">
+<label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">Business Type</label>
+<input class="w-full bg-surface-container-low border-none rounded-lg text-sm font-medium text-slate-600 px-4 py-3 cursor-not-allowed" readonly="" type="text" value="Quick Service Restaurant (QSR)"/>
+</div>
+</div>
+</section>
+<!-- Users & Roles Table -->
+<section class="bg-surface-container-lowest rounded-xl overflow-hidden border border-outline-variant/10 shadow-sm">
+<div class="p-8 pb-4 flex justify-between items-end">
+<div>
+<div class="flex items-center gap-3 mb-1">
+<span class="material-symbols-outlined text-primary">group</span>
+<h3 class="text-lg font-headline font-bold">Users &amp; Roles</h3>
+</div>
+<p class="text-xs text-slate-500">Manage team members and their access levels.</p>
+</div>
+<button class="bg-gradient-to-br from-primary to-primary-container text-white px-5 py-2 rounded-xl text-sm font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">add</span> Add User
+                        </button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-low/50">
+<tr>
+<th class="px-8 py-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Name &amp; Email</th>
+<th class="px-8 py-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Role</th>
+<th class="px-8 py-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Status</th>
+<th class="px-8 py-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<tr class="hover:bg-surface-container/20 transition-colors">
+<td class="px-8 py-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-xs">AA</div>
+<div>
+<p class="text-sm font-semibold text-slate-700">Ahmed Al-Saud</p>
+<p class="text-xs text-slate-400">ahmed.s@albaik.com.sa</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-4">
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high text-on-secondary-container text-[10px] font-bold uppercase tracking-tight">Admin</span>
+</td>
+<td class="px-8 py-4">
+<div class="flex items-center gap-2">
+<div class="w-1.5 h-1.5 rounded-full bg-primary"></div>
+<span class="text-xs font-medium text-slate-600">Active</span>
+</div>
+</td>
+<td class="px-8 py-4 text-right">
+<button class="text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container/20 transition-colors">
+<td class="px-8 py-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-secondary-container/30 flex items-center justify-center text-secondary font-bold text-xs">SM</div>
+<div>
+<p class="text-sm font-semibold text-slate-700">Sarah Miller</p>
+<p class="text-xs text-slate-400">s.miller@zaheer.ai</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-4">
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-on-secondary-container text-[10px] font-bold uppercase tracking-tight">Operations</span>
+</td>
+<td class="px-8 py-4">
+<div class="flex items-center gap-2">
+<div class="w-1.5 h-1.5 rounded-full bg-primary"></div>
+<span class="text-xs font-medium text-slate-600">Active</span>
+</div>
+</td>
+<td class="px-8 py-4 text-right">
+<button class="text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container/20 transition-colors">
+<td class="px-8 py-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-tertiary-fixed/30 flex items-center justify-center text-tertiary font-bold text-xs">OM</div>
+<div>
+<p class="text-sm font-semibold text-slate-700">Omar Mansoor</p>
+<p class="text-xs text-slate-400">o.mansoor@albaik.com.sa</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-4">
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-on-secondary-container text-[10px] font-bold uppercase tracking-tight">Manager</span>
+</td>
+<td class="px-8 py-4">
+<div class="flex items-center gap-2">
+<div class="w-1.5 h-1.5 rounded-full bg-slate-300"></div>
+<span class="text-xs font-medium text-slate-400">Away</span>
+</div>
+</td>
+<td class="px-8 py-4 text-right">
+<button class="text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container/20 transition-colors">
+<td class="px-8 py-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-error-container/40 flex items-center justify-center text-error font-bold text-xs">LB</div>
+<div>
+<p class="text-sm font-semibold text-slate-700">Layla Badr</p>
+<p class="text-xs text-slate-400">l.badr@albaik.com.sa</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-4">
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-on-secondary-container text-[10px] font-bold uppercase tracking-tight">Security</span>
+</td>
+<td class="px-8 py-4">
+<div class="flex items-center gap-2">
+<div class="w-1.5 h-1.5 rounded-full bg-error"></div>
+<span class="text-xs font-medium text-slate-600">Deactivated</span>
+</div>
+</td>
+<td class="px-8 py-4 text-right">
+<button class="text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container/20 transition-colors">
+<td class="px-8 py-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 font-bold text-xs">KK</div>
+<div>
+<p class="text-sm font-semibold text-slate-700">Khalid Khan</p>
+<p class="text-xs text-slate-400">k.khan@partner.ai</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-4">
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-on-secondary-container text-[10px] font-bold uppercase tracking-tight">Auditor</span>
+</td>
+<td class="px-8 py-4">
+<div class="flex items-center gap-2">
+<div class="w-1.5 h-1.5 rounded-full bg-primary"></div>
+<span class="text-xs font-medium text-slate-600">Active</span>
+</div>
+</td>
+<td class="px-8 py-4 text-right">
+<button class="text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Integrations Bento Grid -->
+<section>
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-primary">hub</span>
+<h3 class="text-lg font-headline font-bold">External Integrations</h3>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<!-- POS Card -->
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/10 flex flex-col justify-between">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-3xl">point_of_sale</span>
+</div>
+<span class="text-[10px] font-bold uppercase text-primary bg-primary-fixed/30 px-2 py-0.5 rounded-full">Connected</span>
+</div>
+<div>
+<h4 class="font-bold text-sm">POS System</h4>
+<p class="text-xs text-slate-500 mt-1">Live sync for sales and transaction patterns.</p>
+</div>
+<button class="mt-6 text-xs font-bold text-slate-400 hover:text-primary transition-colors flex items-center gap-1 uppercase tracking-widest">
+                                Configure <span class="material-symbols-outlined text-[14px]">settings</span>
+</button>
+</div>
+<!-- WhatsApp Card -->
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/10 flex flex-col justify-between">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 rounded-lg bg-[#E7FFED] flex items-center justify-center">
+<span class="material-symbols-outlined text-[#25D366] text-3xl">chat</span>
+</div>
+<span class="text-[10px] font-bold uppercase text-primary bg-primary-fixed/30 px-2 py-0.5 rounded-full">Connected</span>
+</div>
+<div>
+<h4 class="font-bold text-sm">WhatsApp Business</h4>
+<p class="text-xs text-slate-500 mt-1">Real-time alerts for critical safety breaches.</p>
+</div>
+<button class="mt-6 text-xs font-bold text-slate-400 hover:text-primary transition-colors flex items-center gap-1 uppercase tracking-widest">
+                                Configure <span class="material-symbols-outlined text-[14px]">settings</span>
+</button>
+</div>
+<!-- Slack Card -->
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/10 flex flex-col justify-between opacity-80 group hover:opacity-100 transition-all">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 rounded-lg bg-slate-100 flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-400 text-3xl">forum</span>
+</div>
+<span class="text-[10px] font-bold uppercase text-slate-400 bg-slate-200 px-2 py-0.5 rounded-full">Disconnected</span>
+</div>
+<div>
+<h4 class="font-bold text-sm">Slack Channels</h4>
+<p class="text-xs text-slate-500 mt-1">Push reports directly to #ops-monitoring.</p>
+</div>
+<button class="mt-6 text-xs font-bold text-primary group-hover:underline uppercase tracking-widest">
+                                Connect Service
+                            </button>
+</div>
+<!-- ERP Card -->
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/10 flex flex-col justify-between opacity-80 group hover:opacity-100 transition-all">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 rounded-lg bg-slate-100 flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-400 text-3xl">database</span>
+</div>
+<span class="text-[10px] font-bold uppercase text-slate-400 bg-slate-200 px-2 py-0.5 rounded-full">Disconnected</span>
+</div>
+<div>
+<h4 class="font-bold text-sm">Enterprise ERP</h4>
+<p class="text-xs text-slate-500 mt-1">Automated inventory based on AI analysis.</p>
+</div>
+<button class="mt-6 text-xs font-bold text-primary group-hover:underline uppercase tracking-widest">
+                                Connect Service
+                            </button>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Contextual Notifications & Action Panel -->
+<div class="col-span-12 lg:col-span-4 space-y-6">
+<!-- Notification Control Center -->
+<div class="bg-white rounded-xl p-8 border border-outline-variant/10 shadow-sm sticky top-24">
+<div class="flex items-center gap-3 mb-8">
+<span class="material-symbols-outlined text-primary">notifications_active</span>
+<h3 class="text-lg font-headline font-bold">Notification Pulse</h3>
+</div>
+<div class="space-y-6">
+<!-- Toggle Group -->
+<div class="flex items-center justify-between">
+<div>
+<p class="text-sm font-bold text-slate-700">Email Digests</p>
+<p class="text-[11px] text-slate-400">Daily operational summaries</p>
+</div>
+<button class="w-10 h-5 bg-primary rounded-full relative transition-all">
+<div class="w-4 h-4 bg-white rounded-full absolute right-0.5 top-0.5 shadow-sm"></div>
+</button>
+</div>
+<div class="flex items-center justify-between">
+<div>
+<p class="text-sm font-bold text-slate-700">SMS Alerts</p>
+<p class="text-[11px] text-slate-400">Critical fire &amp; security alerts</p>
+</div>
+<button class="w-10 h-5 bg-primary rounded-full relative transition-all">
+<div class="w-4 h-4 bg-white rounded-full absolute right-0.5 top-0.5 shadow-sm"></div>
+</button>
+</div>
+<div class="flex items-center justify-between">
+<div>
+<p class="text-sm font-bold text-slate-700">WhatsApp Broadcast</p>
+<p class="text-[11px] text-slate-400">Shift handovers &amp; zone status</p>
+</div>
+<button class="w-10 h-5 bg-slate-200 rounded-full relative transition-all">
+<div class="w-4 h-4 bg-white rounded-full absolute left-0.5 top-0.5 shadow-sm"></div>
+</button>
+</div>
+<div class="pt-6 border-t border-slate-100">
+<label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block mb-4">Minimum Alert Severity</label>
+<div class="space-y-2">
+<label class="flex items-center gap-3 p-3 rounded-lg border border-slate-100 cursor-pointer hover:bg-slate-50 transition-colors">
+<input class="text-primary focus:ring-primary border-slate-300" name="severity" type="radio"/>
+<span class="text-sm font-medium text-slate-600">Informational (All)</span>
+</label>
+<label class="flex items-center gap-3 p-3 rounded-lg border border-primary/20 bg-primary/5 cursor-pointer">
+<input checked="" class="text-primary focus:ring-primary border-slate-300" name="severity" type="radio"/>
+<span class="text-sm font-bold text-primary">Priority Only</span>
+</label>
+<label class="flex items-center gap-3 p-3 rounded-lg border border-slate-100 cursor-pointer hover:bg-slate-50 transition-colors">
+<input class="text-primary focus:ring-primary border-slate-300" name="severity" type="radio"/>
+<span class="text-sm font-medium text-slate-600">Critical Emergencies Only</span>
+</label>
+</div>
+</div>
+<div class="pt-8">
+<button class="w-full py-4 bg-primary text-white font-bold rounded-xl shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-[0.98] transition-all">
+                                Save System State
+                            </button>
+<p class="text-center text-[10px] text-slate-400 mt-4 font-mono">Last updated: 2023-10-24 14:22:01</p>
+</div>
+</div>
+</div>
+<!-- Secondary Info Card -->
+<div class="bg-surface-container rounded-xl p-6 border border-primary/10">
+<h4 class="text-xs font-bold text-teal-800 uppercase tracking-widest mb-3">System Health</h4>
+<div class="flex items-center justify-between mb-2">
+<span class="text-xs text-slate-600 font-medium">Model Version</span>
+<span class="text-xs font-mono font-bold text-teal-700">v4.8.2-stable</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-xs text-slate-600 font-medium">Uptime</span>
+<span class="text-xs font-mono font-bold text-teal-700">99.98%</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

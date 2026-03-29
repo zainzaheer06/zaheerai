@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -c \":*)",
+      "Bash(taskkill //F //PID 18848)",
+      "Bash(taskkill //F //PID 27948)",
+      "Bash(python -m uvicorn app.main:app --reload --port 8000)",
+      "Bash(taskkill //F //PID 25228)",
+      "Bash(taskkill //F //PID 21996)",
+      "Bash(find /c/Users/mzain/Python-projects/Commercial/zaheerai/app -name \"__pycache__\" -type d -exec rm -rf {} +)"
+    ]
+  }
+}
